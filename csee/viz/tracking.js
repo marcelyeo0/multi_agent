@@ -6,7 +6,7 @@ window.TRACKING = {
   "project": "Copilote multi-agent — pilotage des lots projets",
   "branch": "csee-pilotage-lots",
   "repo": "https://github.com/marcelyeo0/multi_agent",
-  "updated_at": "2026-12-11T09:53:06+01:00",
+  "updated_at": "2026-12-11T09:53:16+01:00",
   "deadlines": [
     {
       "label": "Michelin — digitalisation",
@@ -308,7 +308,7 @@ window.TRACKING = {
         }
       ],
       "note": "Run complet mock en 0,88 s (latence LLM simulée 0,25 s/appel). 9/9 agents émettent des événements (81 événements, 8 types). Les 5 workers démarrent dans la même milliseconde (Send LangGraph) : les 5 mappers se chevauchent. Run d'exemple commité dans runs/example/. Reporter et juge livrés avec le graphe (validés en P6). pytest : 30/30.",
-      "commit": null,
+      "commit": "a966295",
       "finished_at": "2026-12-11T09:53:06+01:00"
     },
     {
@@ -317,40 +317,41 @@ window.TRACKING = {
       "when": "dim.",
       "start": "2026-12-13T09:00:00+01:00",
       "end": "2026-12-13T13:00:00+01:00",
-      "status": "todo",
+      "status": "done",
       "actions": [
         {
           "label": "3 synthèses : direction, chef de projet, chef de lot",
-          "done": false
+          "done": true
         },
         {
           "label": "Juge : extraction des nombres, tolérance 0,5 pt, 2 relances max",
-          "done": false
+          "done": true
         },
         {
           "label": "Mock : 1 erreur injectée au 1er essai",
-          "done": false
+          "done": true
         }
       ],
       "indicators": [
         {
           "label": "Chiffres faux en synthèse finale (5 runs)",
           "target": 0,
-          "measured": null,
+          "measured": 0,
           "unit": "erreurs",
-          "status": "pending",
+          "status": "met",
           "lower_is_better": true
         },
         {
           "label": "Taux de rejet du juge loggé",
           "target": 1,
-          "measured": null,
+          "measured": 1,
           "unit": "bool",
-          "status": "pending"
+          "status": "met"
         }
       ],
-      "note": "",
-      "commit": null
+      "note": "Bench 5 runs × 2 profils : 0 chiffre faux en synthèse finale, taux de rejet du juge 0,5 (1 rejet sur 2 essais : l'erreur injectée, ex. 65,7 % au lieu de 59,7 %, est rattrapée à chaque run). 78 chiffres vérifiés par run (CSEE). Repli sur gabarit déterministe testé après 2 relances. Juge déterministe : tolérance 0,5 pt (% et h), 0,005 (SPI), exact (comptes, jours). pytest : 30/30.",
+      "commit": null,
+      "finished_at": "2026-12-11T09:53:15+01:00"
     },
     {
       "id": "P7",
@@ -439,8 +440,8 @@ window.TRACKING = {
     "mapping_pct": 100,
     "kpi_exact_pct": 100,
     "run_duration_s": 0.88,
-    "judge_catches": null,
-    "tests_passed": 16,
-    "tests_total": 16
+    "judge_catches": 1,
+    "tests_passed": 30,
+    "tests_total": 30
   }
 };
