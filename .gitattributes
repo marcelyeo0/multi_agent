@@ -1,0 +1,3 @@
+# Vérité terrain et fichiers binaires : octets identiques sur toutes les machines
+csee/data/ground_truth/** -text
+*.xlsx binary

@@ -6,7 +6,7 @@ window.TRACKING = {
   "project": "Copilote multi-agent — pilotage des lots projets",
   "branch": "csee-pilotage-lots",
   "repo": "https://github.com/marcelyeo0/multi_agent",
-  "updated_at": "2026-12-11T09:43:18+01:00",
+  "updated_at": "2026-12-11T09:43:50+01:00",
   "deadlines": [
     {
       "label": "Michelin — digitalisation",
@@ -123,7 +123,7 @@ window.TRACKING = {
         }
       ],
       "note": "45 tâches + 1 ligne aberrante (ESI-010 : 180 %, 950 h) par profil. Pièges : en-têtes FR/EN/abrégés, dates FR/ISO/Excel, % entier / fraction / texte « 45 % », 3 onglets, en-tête ligne 3-4, en-tête 2 lignes fusionné, responsables fusionnés, ligne TOTAL. Vérité terrain : lot ESI à risque (SPI 0,70), 2 tâches en retard. pytest tests/test_dataset.py : 4/4.",
-      "commit": null,
+      "commit": "55e9d85",
       "finished_at": "2026-12-11T09:43:18+01:00"
     },
     {
@@ -156,12 +156,12 @@ window.TRACKING = {
         {
           "label": "Checklist présente",
           "target": 1,
-          "measured": null,
+          "measured": 1,
           "unit": "bool",
-          "status": "pending"
+          "status": "met"
         }
       ],
-      "note": "Fait à la main ; cases cochables dans tracking.html.",
+      "note": "Checklist et pas-à-pas dans docs/power_platform.md. À faire à la main : cocher les cases dans tracking.html puis « Exporter tracking.js ».",
       "commit": null
     },
     {
