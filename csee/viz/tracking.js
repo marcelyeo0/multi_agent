@@ -6,7 +6,7 @@ window.TRACKING = {
   "project": "Copilote multi-agent — pilotage des lots projets",
   "branch": "csee-pilotage-lots",
   "repo": "https://github.com/marcelyeo0/multi_agent",
-  "updated_at": "2026-12-11T09:47:03+01:00",
+  "updated_at": "2026-12-11T09:48:03+01:00",
   "deadlines": [
     {
       "label": "Michelin — digitalisation",
@@ -210,7 +210,7 @@ window.TRACKING = {
         }
       ],
       "note": "Mapping 58/58 colonnes (100 %) sur chaque profil, en mode mock (appariement lexical pondéré + contrôle de type). Mode live (LLM ISIMA) non mesuré à ce stade. 4 colonnes abrégées signalées « à valider » (N°, Avct, Obs.). Ligne aberrante ESI-010 écartée (180 %, 950 h > 3 x 40 h). Consolidation = vérité terrain, 0 cellule différente. pytest : 11/11.",
-      "commit": null,
+      "commit": "5b956fa",
       "finished_at": "2026-12-11T09:47:03+01:00"
     },
     {
@@ -219,43 +219,44 @@ window.TRACKING = {
       "when": "sam.",
       "start": "2026-12-12T14:00:00+01:00",
       "end": "2026-12-12T17:00:00+01:00",
-      "status": "todo",
+      "status": "done",
       "actions": [
         {
           "label": "Avancement pondéré par la charge (global + par lot)",
-          "done": false
+          "done": true
         },
         {
           "label": "Tâches en retard",
-          "done": false
+          "done": true
         },
         {
           "label": "SPI (EV / PV) et lots à risque (SPI < 0,9)",
-          "done": false
+          "done": true
         },
         {
           "label": "Écart de charge",
-          "done": false
+          "done": true
         }
       ],
       "indicators": [
         {
           "label": "KPI égaux à kpis.json",
           "target": 100,
-          "measured": null,
+          "measured": 100,
           "unit": "%",
-          "status": "pending"
+          "status": "met"
         },
         {
           "label": "pytest tests/test_kpi.py vert",
           "target": 1,
-          "measured": null,
+          "measured": 1,
           "unit": "bool",
-          "status": "pending"
+          "status": "met"
         }
       ],
-      "note": "",
-      "commit": null
+      "note": "KPI identiques à kpis.json sur les 2 profils, depuis la vérité terrain ET de bout en bout depuis les Excel (comparaison récursive de toutes les valeurs). CSEE : avancement pondéré 59,7 %, SPI 0,95, lot ESI à risque (SPI 0,70), 2 tâches en retard, écart de charge +142 h. pytest test_kpi.py : 5/5 ; suite : 16/16.",
+      "commit": null,
+      "finished_at": "2026-12-11T09:48:02+01:00"
     },
     {
       "id": "P5",
@@ -435,10 +436,10 @@ window.TRACKING = {
   ],
   "key_metrics": {
     "mapping_pct": 100,
-    "kpi_exact_pct": null,
+    "kpi_exact_pct": 100,
     "run_duration_s": null,
     "judge_catches": null,
-    "tests_passed": null,
-    "tests_total": null
+    "tests_passed": 16,
+    "tests_total": 16
   }
 };

@@ -20,6 +20,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 import random
 import zipfile
 from dataclasses import dataclass, field
@@ -197,10 +198,10 @@ def planned_fraction(t: Task) -> float:
 def compute_kpis(tasks: list[Task], lots: list[tuple]) -> dict:
     """KPI attendus : avancement pondéré, SPI, retards, lots à risque, écart de charge."""
     def agg(ts):
-        prevue = sum(t.charge_prevue_h for t in ts)
-        conso = sum(t.charge_consommee_h for t in ts)
-        ev = sum(t.charge_prevue_h * t.avancement_pct / 100 for t in ts)
-        pv = sum(t.charge_prevue_h * planned_fraction(t) for t in ts)
+        prevue = math.fsum(t.charge_prevue_h for t in ts)
+        conso = math.fsum(t.charge_consommee_h for t in ts)
+        ev = math.fsum(t.charge_prevue_h * t.avancement_pct / 100 for t in ts)
+        pv = math.fsum(t.charge_prevue_h * planned_fraction(t) for t in ts)
         late = [t for t in ts if t.statut != "termine" and t.date_fin_prevue < DATE_STATUT]
         return {
             "nb_taches": len(ts),
