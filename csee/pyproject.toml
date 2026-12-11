@@ -1,0 +1,27 @@
+[project]
+name = "pilotage"
+version = "0.1.0"
+description = "Copilote multi-agent de pilotage des lots projets"
+requires-python = ">=3.11"
+dependencies = [
+  "langgraph>=0.2",
+  "pydantic>=2.6",
+  "pandas>=2.1",
+  "openpyxl>=3.1",
+  "openai>=1.30",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

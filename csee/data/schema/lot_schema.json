@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "csee/lot_schema.json",
+  "title": "Tâche de lot projet (schéma commun)",
+  "description": "Contrat de données commun : chaque ligne de suivi, quel que soit le format source, est harmonisée vers cette structure.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id_tache",
+    "id_lot",
+    "lot",
+    "tache",
+    "responsable",
+    "date_debut_prevue",
+    "date_fin_prevue",
+    "avancement_pct",
+    "charge_prevue_h",
+    "charge_consommee_h",
+    "statut"
+  ],
+  "properties": {
+    "id_tache": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}-\\d{3}$",
+      "description": "Identifiant unique de la tâche (ex. INS-001)."
+    },
+    "id_lot": {
+      "type": "string",
+      "enum": ["INS", "EUS", "ESI", "MES", "DOC"],
+      "description": "Code du lot : Installation, Essais usine, Essais site, Mise en service, Documentation."
+    },
+    "lot": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Libellé du lot."
+    },
+    "tache": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Libellé de la tâche."
+    },
+    "responsable": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Responsable de la tâche (nom fictif)."
+    },
+    "date_debut_prevue": {
+      "type": "string",
+      "format": "date",
+      "description": "Date de début prévue, ISO 8601 (AAAA-MM-JJ)."
+    },
+    "date_fin_prevue": {
+      "type": "string",
+      "format": "date",
+      "description": "Date de fin prévue, ISO 8601. Doit être ≥ date_debut_prevue."
+    },
+    "date_fin_reelle": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "Date de fin réelle, ISO 8601 ; null si la tâche n'est pas terminée."
+    },
+    "avancement_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Avancement en pourcentage (0–100). Les fractions 0–1 sources sont converties."
+    },
+    "charge_prevue_h": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Charge prévue en heures (sert de poids pour l'avancement pondéré)."
+    },
+    "charge_consommee_h": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Charge consommée en heures à date."
+    },
+    "statut": {
+      "type": "string",
+      "enum": ["a_faire", "en_cours", "termine", "bloque"],
+      "description": "Statut normalisé de la tâche."
+    },
+    "commentaire": {
+      "type": ["string", "null"],
+      "description": "Commentaire libre du responsable de lot."
+    }
+  },
+  "x-regles-metier": [
+    "date_fin_prevue >= date_debut_prevue",
+    "statut == 'termine' => avancement_pct == 100 et date_fin_reelle non nulle",
+    "date_fin_reelle non nulle => statut == 'termine'",
+    "charge_consommee_h <= 3 * charge_prevue_h (sinon ligne aberrante)",
+    "avancement_pct hors [0, 100] => ligne aberrante"
+  ]
+}

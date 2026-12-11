@@ -1,0 +1,20 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Secrets
+.env
+
+# Sorties de runs : on ne garde que le run d'exemple
+csee/runs/*
+!csee/runs/.gitkeep
+!csee/runs/example/
+
+# Fichiers Office temporaires
+~$*.xlsx
