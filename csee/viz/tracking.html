@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suivi du projet — copilote de pilotage des lots</title>
+<style>
+/* Thème neutre clair-sombre, lisible au vidéoprojecteur. */
+:root{
+  --bg:#0d121c;--card:#141b29;--card2:#19223400;--line:#243049;--ink:#e9eef7;--mute:#8f9bb3;
+  --todo:#55627d;--prog:#4da3ff;--done:#3ecf8e;--risk:#f5a524;--bad:#f0565b;
+  --font:system-ui,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font)}
+a{color:#8fc6ff}
+.wrap{max-width:1500px;margin:0 auto;padding:22px 26px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:1.3px;color:var(--mute);margin:0 0 12px;font-weight:600}
+/* en-tête */
+.top{display:grid;grid-template-columns:1fr auto auto auto;gap:18px;align-items:stretch}
+.title h1{margin:0;font-size:26px;line-height:1.2}
+.title .meta{color:var(--mute);margin-top:6px;font-size:14px;display:flex;gap:14px;flex-wrap:wrap}
+.title code{font-family:var(--mono);background:#1b2438;padding:2px 8px;border-radius:6px;color:#cfe0ff}
+.cd{min-width:230px}
+.cd .lab{font-size:13px;color:var(--mute)}
+.cd .val{display:flex;gap:8px;margin-top:6px}
+.cd .u{background:#1b2438;border-radius:10px;padding:6px 8px;text-align:center;min-width:50px}
+.cd .u b{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.1}
+.cd .u span{font-size:11px;color:var(--mute)}
+.cd .when{font-size:12px;color:var(--mute);margin-top:6px}
+.gauge{display:grid;place-items:center;min-width:190px}
+.gauge svg{width:170px;height:100px}
+.gauge .pct{font-size:30px;font-weight:700;margin-top:-34px}
+.gauge .lab{font-size:12px;color:var(--mute)}
+/* grilles */
+.row{display:grid;gap:18px;margin-top:18px}
+.r2{grid-template-columns:1.6fr 1fr}
+.r3{grid-template-columns:1fr 1fr 1fr}
+/* gantt */
+.gantt svg{width:100%;display:block}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* indicateurs clés */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:#18203100;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{font-size:30px;display:block;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi.na b{color:var(--todo)}
+/* risques */
+.risk{border-left:4px solid var(--risk);padding:8px 12px;background:#2a210f55;border-radius:8px;margin-bottom:8px;font-size:14.5px}
+.risk.bad{border-color:var(--bad);background:#2d141755}
+.risk b{display:block}
+.empty{color:var(--mute);font-size:14.5px}
+/* cartes de phase */
+.phases{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:18px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--todo)}
+.ph.done{border-top-color:var(--done)}.ph.in_progress{border-top-color:var(--prog)}.ph.at_risk{border-top-color:var(--risk)}
+.ph .hd{display:flex;gap:12px;align-items:center}
+.ring{width:58px;height:58px;flex:none}
+.ring circle{fill:none;stroke-width:7}
+.ring .bg{stroke:#222c43}.ring .fg{stroke:var(--done);stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.ring text{font:700 14px var(--font);fill:var(--ink)}
+.ph h3{margin:0;font-size:18px}
+.ph .when{font-size:13px;color:var(--mute)}
+.badge{font-size:12px;border-radius:20px;padding:2px 10px;margin-left:auto;white-space:nowrap}
+.b-todo{background:#1f2738;color:#aab4c8}.b-in_progress{background:#13345c;color:#9ccbff}.b-done{background:#11392b;color:#7fe3b5}.b-at_risk{background:#3d2c0c;color:#ffc766}
+.acts{list-style:none;margin:0;padding:0;font-size:14.5px}
+.acts li{display:flex;gap:8px;align-items:flex-start;padding:3px 0}
+.acts input{margin-top:4px;accent-color:var(--done);width:16px;height:16px}
+.acts li.ok span{color:#aab4c8}
+.manual{font-size:12px;color:var(--risk)}
+.ind{font-size:13.5px}
+.ind .l{display:flex;justify-content:space-between;gap:8px}
+.ind .l em{font-style:normal;font-family:var(--mono);color:#cfd8ea;white-space:nowrap}
+.bar{height:7px;background:#222c43;border-radius:4px;margin:4px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:4px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.met{background:var(--done)}.partial{background:var(--risk)}.missed{background:var(--bad)}.pending{background:var(--todo)}
+.note{font-size:13.5px;color:#c3cce0;background:#101624;border-radius:10px;padding:8px 10px}
+.foot{font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.foot code{font-family:var(--mono)}
+.btn{background:#1b2438;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;font:inherit;font-size:14px}
+.btn:hover{border-color:#3a4870}
+.burn svg{width:100%;display:block}
+@media (max-width:1100px){.top{grid-template-columns:1fr 1fr}.r2,.r3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ring .fg,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="top">
+    <div class="card title">
+      <h1 id="pname">—</h1>
+      <div class="meta"><span>Branche <code id="branch"></code></span><span id="upd"></span><span><a id="repo" target="_blank" rel="noopener">dépôt</a></span>
+        <button class="btn" id="export" title="Télécharge un tracking.js à jour avec les cases cochées">Exporter tracking.js</button></div>
+    </div>
+    <div class="card cd" id="cd0"></div>
+    <div class="card cd" id="cd1"></div>
+    <div class="card gauge"><svg viewBox="0 0 170 100"><path d="M15 90 A70 70 0 0 1 155 90" fill="none" stroke="#222c43" stroke-width="14" stroke-linecap="round"/>
+      <path id="gArc" d="M15 90 A70 70 0 0 1 155 90" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round"/>
+      <defs><linearGradient id="gg"><stop offset="0" stop-color="#4da3ff"/><stop offset="1" stop-color="#3ecf8e"/></linearGradient></defs></svg>
+      <div class="pct" id="gPct">0 %</div><div class="lab">avancement global (actions)</div></div>
+  </section>
+
+  <section class="row r2">
+    <div class="card gantt"><h2>Planning ven. 11 → dim. 13 décembre</h2><svg id="gantt"></svg>
+      <div class="legend"><span><i style="background:var(--todo)"></i>à faire</span><span><i style="background:var(--prog)"></i>en cours</span><span><i style="background:var(--done)"></i>fait</span><span><i style="background:var(--risk)"></i>à risque</span><span><i style="background:#ff5d8f"></i>maintenant</span></div></div>
+    <div class="card"><h2>Indicateurs clés (mesurés)</h2><div class="kpis" id="kpis"></div></div>
+  </section>
+
+  <section class="row r2">
+    <div class="card burn"><h2>Burn-down des actions restantes</h2><svg id="burn"></svg></div>
+    <div class="card"><h2>Risques / blocages</h2><div id="risks"></div></div>
+  </section>
+
+  <div class="phases" id="phases"></div>
+</div>
+<script src="tracking.js"></script>
+<script>
+"use strict";
+/* ======================================================================
+   Dashboard de suivi — tout vient de window.TRACKING (tracking.js).
+   Les cases des phases manuelles sont mémorisées en localStorage.
+   ====================================================================== */
+const T = window.TRACKING || {phases: [], deadlines: [], key_metrics: {}};
+const $ = s => document.querySelector(s);
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LS_KEY = "csee-tracking-checks";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const fmtN = v => typeof v === "number" ? String(v).replace(".", ",") : v;
+const STATUS = {todo: "à faire", in_progress: "en cours", done: "fait", at_risk: "à risque"};
+const COLOR = {todo: "#55627d", in_progress: "#4da3ff", done: "#3ecf8e", at_risk: "#f5a524"};
+
+/* --- cases cochées à la main (try/catch : localStorage peut être bloqué en file://) --- */
+let checks = {};
+try { checks = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (e) { checks = {}; }
+function saveChecks() { try { localStorage.setItem(LS_KEY, JSON.stringify(checks)); } catch (e) { /* stockage indisponible */ } }
+function isDone(ph, i) { const k = `${ph.id}:${i}`; return k in checks ? checks[k] : !!ph.actions[i].done; }
+function phaseProgress(ph) { const n = ph.actions.length; return n ? ph.actions.filter((_, i) => isDone(ph, i)).length / n : 0; }
+function allActions() { let tot = 0, done = 0; for (const ph of T.phases) ph.actions.forEach((_, i) => { tot++; done += isDone(ph, i); }); return {tot, done}; }
+
+/* --- compteurs animés --- */
+function animateNumber(el, to, dec = 0, suffix = "") {
+  if (REDUCED || typeof to !== "number") { el.textContent = (typeof to === "number" ? fmtN(+to.toFixed(dec)) : to) + suffix; return; }
+  const t0 = performance.now(), dur = 1100;
+  (function f(now) { const p = Math.min(1, (now - t0) / dur), q = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmtN(+(to * q).toFixed(dec)) + suffix; if (p < 1) requestAnimationFrame(f); })(t0);
+}
+
+/* --- en-tête : comptes à rebours + jauge --- */
+function renderHeader() {
+  $("#pname").textContent = T.project || "Projet";
+  $("#branch").textContent = T.branch || "";
+  $("#repo").href = T.repo || "#";
+  $("#upd").textContent = T.updated_at ? "MAJ " + new Date(T.updated_at).toLocaleString("fr-FR", {weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}) : "";
+  (T.deadlines || []).slice(0, 2).forEach((d, i) => {
+    $(`#cd${i}`).innerHTML = `<div class="lab">${esc(d.label)}</div><div class="val">${["j", "h", "min", "s"].map(u => `<div class="u"><b data-u="${u}">0</b><span>${u}</span></div>`).join("")}</div>` +
+      `<div class="when">${new Date(d.at).toLocaleString("fr-FR", {weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"})}</div>`;
+  });
+  tickCountdowns(); setInterval(tickCountdowns, 1000);
+  renderGauge(true);
+}
+function tickCountdowns() {
+  (T.deadlines || []).slice(0, 2).forEach((d, i) => {
+    let s = Math.max(0, Math.floor((new Date(d.at) - Date.now()) / 1000));
+    const v = {j: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), min: Math.floor(s % 3600 / 60), s: s % 60};
+    $(`#cd${i}`).querySelectorAll("b").forEach(b => b.textContent = String(v[b.dataset.u]).padStart(b.dataset.u === "j" ? 1 : 2, "0"));
+  });
+}
+function renderGauge(anim) {
+  const {tot, done} = allActions(), p = tot ? done / tot : 0;
+  const arc = $("#gArc"), L = arc.getTotalLength();
+  arc.style.strokeDasharray = L; arc.style.transition = anim && !REDUCED ? "stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1)" : "none";
+  arc.style.strokeDashoffset = L; requestAnimationFrame(() => requestAnimationFrame(() => arc.style.strokeDashoffset = L * (1 - p)));
+  animateNumber($("#gPct"), Math.round(p * 100), 0, " %");
+}
+
+/* --- Gantt avec ligne « maintenant » en temps réel --- */
+const NS = "http://www.w3.org/2000/svg";
+function svgEl(tag, a, parent) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); parent && parent.appendChild(e); return e; }
+const G0 = new Date("2026-12-11T08:00:00+01:00"), G1 = new Date("2026-12-14T00:00:00+01:00");
+function renderGantt() {
+  const svg = $("#gantt"), W = 900, lw = 225, rowH = 30, top = 34, H = top + T.phases.length * rowH + 10;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
+  const x = d => lw + (W - lw - 10) * (new Date(d) - G0) / (G1 - G0);
+  // jours et heures
+  for (let day = 0; day < 3; day++) {
+    const d0 = new Date(G0.getTime() + day * 86400000); d0.setHours(0, 0, 0, 0);
+    const xs = Math.max(lw, x(d0)), xe = x(new Date(d0.getTime() + 86400000));
+    svgEl("rect", {x: xs, y: 0, width: xe - xs, height: H, fill: day % 2 ? "#121928" : "#0f1522"}, svg);
+    const t = svgEl("text", {x: (xs + xe) / 2, y: 14, "text-anchor": "middle", fill: "#c3cce0", style: "font:600 13px system-ui"}, svg);
+    t.textContent = d0.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric"});
+    for (const h of [8, 12, 16, 20]) { const xh = x(new Date(d0.getTime() + h * 3600000)); if (xh < lw) continue;
+      svgEl("line", {x1: xh, x2: xh, y1: 20, y2: H, stroke: "#1e2740"}, svg);
+      const th = svgEl("text", {x: xh + 3, y: 29, fill: "#5f6b85", style: "font:10px system-ui"}, svg); th.textContent = `${h}h`; }
+  }
+  T.phases.forEach((ph, i) => {
+    const y = top + i * rowH, st = ph.status;
+    const lab = svgEl("text", {x: 8, y: y + 19, fill: "#e9eef7", style: "font:13.5px system-ui"}, svg);
+    lab.textContent = `${ph.id} · ${ph.title}`.slice(0, 32);
+    const x0 = x(ph.start), x1 = x(ph.end);
+    svgEl("rect", {x: x0, y: y + 6, width: Math.max(4, x1 - x0), height: rowH - 12, rx: 5, fill: COLOR[st], opacity: st === "todo" ? .55 : .95}, svg);
+    const pw = (x1 - x0) * phaseProgress(ph);
+    if (st !== "done" && pw > 0) svgEl("rect", {x: x0, y: y + 6, width: pw, height: rowH - 12, rx: 5, fill: "#3ecf8e", opacity: .55}, svg);
+    if (ph.finished_at) { const xf = x(ph.finished_at); if (xf > lw) svgEl("circle", {cx: xf, cy: y + rowH / 2, r: 4, fill: "#fff"}, svg).appendChild(svgEl("title", {})).textContent = "terminé " + new Date(ph.finished_at).toLocaleTimeString("fr-FR"); }
+  });
+  const now = svgEl("g", {id: "now"}, svg);
+  svgEl("line", {x1: 0, x2: 0, y1: 18, y2: H, stroke: "#ff5d8f", "stroke-width": 2}, now);
+  svgEl("circle", {cx: 0, cy: 18, r: 4, fill: "#ff5d8f"}, now);
+  const moveNow = () => { const t = Date.now(), xx = x(Math.min(Math.max(t, G0.getTime()), G1.getTime()));
+    now.setAttribute("transform", `translate(${xx},0)`); now.style.display = t < G0 || t > G1 ? "none" : ""; };
+  moveNow(); setInterval(moveNow, 30000);
+}
+
+/* --- indicateurs clés --- */
+function renderKpis() {
+  const m = T.key_metrics || {};
+  const items = [["mapping_pct", "colonnes correctement mappées", 1, " %"], ["kpi_exact_pct", "KPI exacts vs vérité terrain", 0, " %"],
+    ["run_duration_s", "durée d'un run (mock)", 2, " s"], ["judge_catches", "erreur(s) rattrapée(s) par le juge / run", 0, ""],
+    ["tests", "tests verts / total", 0, ""], ["demo_s", "durée de la démo", 0, " s"]];
+  $("#kpis").innerHTML = items.map(([k, l]) => `<div class="kpi" id="k-${k}"><b>—</b><span>${l}</span></div>`).join("");
+  for (const [k, , dec, suf] of items) {
+    const box = $(`#k-${k}`), b = box.querySelector("b");
+    if (k === "tests") {
+      if (m.tests_total != null) { b.innerHTML = `<span id="tp"></span> / ${m.tests_total}`; animateNumber($("#tp"), m.tests_passed, 0); b.style.color = m.tests_passed === m.tests_total ? "#3ecf8e" : "#f5a524"; }
+      else box.classList.add("na");
+    } else if (m[k] != null) animateNumber(b, m[k], dec, suf);
+    else { box.classList.add("na"); b.textContent = "non mesuré"; b.style.fontSize = "20px"; }
+  }
+}
+
+/* --- risques : phases at_risk + indicateurs ratés ou partiels --- */
+function renderRisks() {
+  const out = [];
+  for (const ph of T.phases) {
+    if (ph.status === "at_risk") out.push(`<div class="risk"><b>${esc(ph.id)} · ${esc(ph.title)} — à risque</b>${esc(ph.note || "")}</div>`);
+    for (const ind of ph.indicators) if (ind.status === "missed" || ind.status === "partial")
+      out.push(`<div class="risk ${ind.status === "missed" ? "bad" : ""}"><b>${esc(ph.id)} · ${esc(ind.label)}</b>cible ${fmtN(ind.target)} — mesuré ${fmtN(ind.measured)}</div>`);
+    const late = ph.status !== "done" && new Date(ph.end) < Date.now() && !ph.manual;
+    if (late) out.push(`<div class="risk"><b>${esc(ph.id)} · ${esc(ph.title)} — en retard sur le planning</b>fin prévue ${new Date(ph.end).toLocaleString("fr-FR", {weekday: "short", hour: "2-digit", minute: "2-digit"})}</div>`);
+    if (ph.manual && ph.actions.some((_, i) => !isDone(ph, i)) && new Date(ph.end) < Date.now())
+      out.push(`<div class="risk"><b>${esc(ph.id)} · tâche manuelle non terminée</b>${ph.actions.filter((_, i) => !isDone(ph, i)).length} étape(s) à cocher</div>`);
+  }
+  $("#risks").innerHTML = out.join("") || `<div class="empty">Aucun risque ni blocage signalé.</div>`;
+}
+
+/* --- burn-down : actions restantes réelles vs idéal --- */
+function renderBurn() {
+  const svg = $("#burn"), W = 900, H = 260, l = 46, r = 14, t = 14, b = 34;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
+  const start = new Date(T.phases[0]?.start || G0), end = new Date(T.demo_freeze || G1);
+  const {tot} = allActions();
+  const x = d => l + (W - l - r) * Math.min(1, Math.max(0, (new Date(d) - start) / (end - start)));
+  const y = v => t + (H - t - b) * (1 - v / tot);
+  for (let v = 0; v <= tot; v += Math.max(1, Math.round(tot / 5))) {
+    svgEl("line", {x1: l, x2: W - r, y1: y(v), y2: y(v), stroke: "#1e2740"}, svg);
+    svgEl("text", {x: l - 8, y: y(v) + 4, "text-anchor": "end", fill: "#5f6b85", style: "font:11px system-ui"}, svg).textContent = v;
+  }
+  for (let d = new Date(start); d <= end; d = new Date(d.getTime() + 12 * 3600000)) {
+    svgEl("text", {x: x(d), y: H - 12, "text-anchor": "middle", fill: "#5f6b85", style: "font:11px system-ui"}, svg).textContent =
+      d.toLocaleString("fr-FR", {weekday: "short", hour: "2-digit"}).replace(" ", " ");
+  }
+  svgEl("line", {x1: x(start), y1: y(tot), x2: x(end), y2: y(0), stroke: "#55627d", "stroke-width": 2, "stroke-dasharray": "6 6"}, svg);
+  // réel : chaque phase terminée retire ses actions à sa date de fin ; les cases manuelles comptent « maintenant »
+  const evts = [];
+  for (const ph of T.phases) ph.actions.forEach((_, i) => { if (isDone(ph, i)) evts.push(ph.finished_at && ph.actions[i].done ? new Date(ph.finished_at) : new Date()); });
+  evts.sort((a, c) => a - c);
+  let rem = tot, pts = [[x(start), y(tot)]];
+  for (const d of evts) { pts.push([x(d), y(rem)]); rem--; pts.push([x(d), y(rem)]); }
+  const nowX = x(new Date()); pts.push([Math.max(pts.at(-1)[0], nowX), y(rem)]);
+  const path = svgEl("path", {d: "M" + pts.map(p => p.join(",")).join(" L"), fill: "none", stroke: "#4da3ff", "stroke-width": 3, "stroke-linejoin": "round"}, svg);
+  if (!REDUCED) { const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L; path.style.transition = "stroke-dashoffset 1.6s ease"; requestAnimationFrame(() => requestAnimationFrame(() => path.style.strokeDashoffset = 0)); }
+  svgEl("circle", {cx: pts.at(-1)[0], cy: pts.at(-1)[1], r: 5, fill: "#4da3ff"}, svg);
+  const lx = pts.at(-1)[0], left = lx < l + 140;
+  svgEl("text", {x: left ? lx + 10 : lx - 8, y: pts.at(-1)[1] - 10, "text-anchor": left ? "start" : "end", fill: "#cfe0ff", style: "font:600 13px system-ui"}, svg).textContent = `${rem} restante(s)`;
+  svgEl("text", {x: W - r, y: t + 12, "text-anchor": "end", fill: "#5f6b85", style: "font:12px system-ui"}, svg).textContent = "pointillés : idéal jusqu'au gel de la démo";
+}
+
+/* --- cartes de phase --- */
+function ringSvg(p) {
+  const R = 24, C = 2 * Math.PI * R;
+  return `<svg class="ring" viewBox="0 0 58 58"><circle class="bg" cx="29" cy="29" r="${R}"/><circle class="fg" cx="29" cy="29" r="${R}" transform="rotate(-90 29 29)"
+    stroke-dasharray="${C}" stroke-dashoffset="${C}" data-off="${C * (1 - p)}"/><text x="29" y="34" text-anchor="middle">${Math.round(p * 100)}%</text></svg>`;
+}
+function indRow(ind) {
+  const m = ind.measured, tg = ind.target;
+  let ratio = 0;
+  if (m != null) ratio = ind.lower_is_better ? (m <= tg ? 1 : Math.max(0.1, tg / m)) : Math.min(1, tg ? m / tg : 1);
+  const unit = ind.unit === "bool" ? "" : " " + ind.unit;
+  const fmt = v => ind.unit === "bool" ? (v ? "oui" : "non") : fmtN(v) + unit;
+  return `<div class="ind"><div class="l"><span>${esc(ind.label)}</span><em>${m == null ? "— " : fmt(m)} / ${ind.lower_is_better ? "≤ " : ind.unit === "bool" ? "" : "≥ "}${fmt(tg)}</em></div>
+    <div class="bar"><i class="${ind.status}" data-w="${m == null ? 0 : Math.max(4, ratio * 100)}"></i></div></div>`;
+}
+function renderPhases() {
+  $("#phases").innerHTML = T.phases.map(ph => {
+    const p = phaseProgress(ph);
+    const acts = ph.actions.map((a, i) => { const d = isDone(ph, i);
+      return `<li class="${d ? "ok" : ""}"><input type="checkbox" ${d ? "checked" : ""} ${ph.manual ? "" : "disabled"} data-ph="${ph.id}" data-i="${i}"><span>${esc(a.label)}</span></li>`; }).join("");
+    const commit = ph.commit ? `<a href="${esc((T.repo || "") + "/commit/" + ph.commit)}" target="_blank" rel="noopener"><code>${esc(ph.commit)}</code></a>` : "commit à venir";
+    return `<article class="ph ${ph.status}" id="ph-${ph.id}"><div class="hd">${ringSvg(p)}<div><h3>${esc(ph.id)} · ${esc(ph.title)}</h3><div class="when">${esc(ph.when)}</div></div>
+      <span class="badge b-${ph.status}">${STATUS[ph.status]}</span></div>
+      ${ph.manual ? `<div class="manual">Étapes manuelles : cochez-les au fur et à mesure (mémorisé dans ce navigateur).</div>` : ""}
+      <ul class="acts">${acts}</ul>${ph.indicators.map(indRow).join("")}
+      ${ph.note ? `<div class="note">${esc(ph.note)}</div>` : ""}
+      <div class="foot"><span>${commit}</span><span>${ph.finished_at ? "terminé " + new Date(ph.finished_at).toLocaleString("fr-FR", {weekday: "short", hour: "2-digit", minute: "2-digit"}) : ""}</span></div></article>`;
+  }).join("");
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.querySelectorAll(".ring .fg").forEach(c => c.style.strokeDashoffset = c.dataset.off);
+    document.querySelectorAll(".bar i").forEach(b => b.style.width = b.dataset.w + "%");
+  }));
+  document.querySelectorAll(".acts input:not([disabled])").forEach(cb => cb.onchange = () => {
+    checks[`${cb.dataset.ph}:${cb.dataset.i}`] = cb.checked; saveChecks();
+    renderPhases(); renderGauge(false); renderBurn(); renderRisks(); renderGantt();
+  });
+}
+
+/* --- export d'un tracking.js à jour (cases cochées intégrées) --- */
+$("#export").onclick = () => {
+  const out = JSON.parse(JSON.stringify(T));
+  for (const ph of out.phases) ph.actions.forEach((a, i) => a.done = isDone(ph, i));
+  for (const ph of out.phases) if (ph.manual && ph.actions.every(a => a.done) && ph.status !== "done") { ph.status = "done"; ph.finished_at = new Date().toISOString(); }
+  out.updated_at = new Date().toISOString();
+  const txt = "// Données du suivi de projet (exporté depuis tracking.html).\nwindow.TRACKING = " + JSON.stringify(out, null, 2) + ";\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([txt], {type: "text/javascript"})); a.download = "tracking.js"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+renderHeader(); renderGantt(); renderKpis(); renderBurn(); renderRisks(); renderPhases();
+</script>
+</body>
+</html>

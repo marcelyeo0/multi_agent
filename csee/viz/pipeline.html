@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pipeline multi-agent — pilotage des lots projets</title>
+<style>
+/* Thème neutre sombre, façon éditeur de workflow. Tailles généreuses (vidéoprojecteur). */
+:root{
+  --bg:#0c1019;--panel:#121826;--panel2:#171f30;--line:#253049;--ink:#e9eef7;--mute:#8f9bb3;
+  --blue:#4da3ff;--ok:#3ecf8e;--bad:#f0565b;--warn:#f5a524;--vio:#a78bfa;--xl:#21a366;
+  --font:system-ui,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 var(--font);overflow:hidden}
+button,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:290px minmax(0,1fr) auto;grid-template-rows:60px 1fr 92px;height:100vh}
+/* --- en-tête --- */
+header{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:0 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:19px;margin:0;font-weight:650;letter-spacing:.2px;white-space:nowrap}
+header .src{min-width:0;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:20px;padding:4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:420px}
+header .src b{color:var(--ink);font-weight:600}
+header .sp{flex:1}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:7px 13px;white-space:nowrap;cursor:pointer;color:var(--mute)}
+.seg button.on{background:var(--blue);color:#06101f;font-weight:600}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 13px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#3a4870}
+/* --- barre latérale --- */
+aside.steps{grid-column:1;grid-row:2/4;border-right:1px solid var(--line);background:var(--panel);overflow:auto;padding:12px 10px}
+.steps h2{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--mute);margin:6px 8px 10px}
+.step{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.step:hover{background:var(--panel2)}
+.step.sel{border-color:var(--blue);background:#15233b}
+.step.sub{padding-left:26px;font-size:14px}
+.step .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#1c2539;flex:none}
+.step .ic svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.step .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.step .st{font-size:12px;padding:2px 8px;border-radius:20px;background:#1c2539;color:var(--mute);white-space:nowrap}
+.step .du{display:block;font-size:11.5px;color:var(--mute);font-family:var(--mono);line-height:1.2}
+.st.running{background:#13345c;color:#9ccbff}.st.ok{background:#11392b;color:#7fe3b5}.st.rejected{background:#45181b;color:#ff9a9d}.st.error{background:#45181b;color:#ff9a9d}
+/* --- canvas --- */
+.stage{grid-column:2;grid-row:2;position:relative;overflow:hidden;background:var(--bg)}
+svg#cv{width:100%;height:100%;display:block;cursor:grab;user-select:none}
+svg#cv.drag{cursor:grabbing}
+.edge{fill:none;stroke:#2b3753;stroke-width:2.4}
+.edge.on{stroke:#4a6aa8}
+.edge.ret{stroke:#4a2730;stroke-dasharray:7 7}
+.edge.ret.on{stroke:var(--bad);animation:dash 0.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.node .card{fill:#151c2b;stroke:#2a3550;stroke-width:1.6}
+.node:hover .card{stroke:#46598a}
+.node.sel .card{stroke:var(--blue);stroke-width:2.4}
+.node .strip{fill:#2a3550}
+.node.running .card{stroke:var(--blue);animation:pulse 1.1s ease-in-out infinite}
+.node.running .strip{fill:var(--blue)}
+.node.ok .strip{fill:var(--ok)}.node.ok .card{stroke:#2f6a54}
+.node.rejected .strip{fill:var(--bad)}.node.rejected .card{stroke:var(--bad)}
+@keyframes pulse{0%,100%{filter:drop-shadow(0 0 0 rgba(77,163,255,0))}50%{filter:drop-shadow(0 0 14px rgba(77,163,255,.75))}}
+.node .icbg{fill:#1d273c}
+.node .icon{fill:none;stroke:#dfe7f5;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.node .t1{font:650 17px var(--font);fill:var(--ink)}
+.node .t2{font:13px var(--font);fill:var(--mute)}
+.node .pill{font:600 12px var(--font)}
+.node .dur{font:12px var(--mono);fill:var(--mute)}
+.bubble rect{fill:#1b2438;stroke:var(--vio);stroke-width:1.2}
+.bubble text{font:13.5px var(--font);fill:var(--ink)}
+.bubble.red rect{stroke:var(--bad);fill:#2a1519}
+.bubble.green rect{stroke:var(--ok)}
+.hint{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none}
+.drop{position:absolute;inset:0;display:none;place-items:center;background:rgba(12,16,25,.85);border:3px dashed var(--blue);font-size:22px;z-index:5}
+.drop.on{display:grid}
+/* --- panneau droit --- */
+aside.detail{grid-column:3;grid-row:2/4;width:0;overflow:hidden;border-left:1px solid var(--line);background:var(--panel);transition:width .25s ease}
+aside.detail.open{width:420px}
+.detail .in{width:420px;height:100%;overflow:auto;padding:16px 18px}
+.detail h3{margin:0 0 4px;font-size:21px;display:flex;align-items:center;gap:10px}
+.detail h4{margin:18px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:1.1px;color:var(--mute)}
+.detail .role{color:#c3cce0}
+.detail pre{background:#0d1220;border:1px solid var(--line);border-radius:10px;padding:10px;font:12.5px/1.45 var(--mono);white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto;margin:0}
+.detail .close{margin-left:auto;background:none;border:0;font-size:24px;cursor:pointer;color:var(--mute)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}.kv span:nth-child(odd){color:var(--mute)}
+table.map{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:8px}
+table.map th{color:var(--mute);font-weight:500;text-align:left;padding:3px 4px;border-bottom:1px solid var(--line)}
+table.map td{padding:4px;border-bottom:1px solid #1c2437}
+.conf{display:flex;align-items:center;gap:6px}.conf i{display:block;height:7px;border-radius:4px;background:var(--ok)}
+.conf i.low{background:var(--warn)}
+.tag{font-size:11px;background:#3d2c0c;color:#ffc766;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.logs div{font:12.5px var(--mono);padding:2px 0;border-bottom:1px solid #1a2132;color:#c3cce0}
+.logs b{color:var(--mute);font-weight:400}
+/* --- barre du bas --- */
+footer{grid-column:2;grid-row:3;border-top:1px solid var(--line);background:var(--panel);display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:0 16px}
+.ctrl{display:flex;gap:8px;align-items:center}
+.play{width:46px;height:46px;border-radius:50%;border:0;background:var(--blue);color:#06101f;font-size:19px;cursor:pointer;display:grid;place-items:center}
+.speed button{padding:6px 10px}
+.tl{position:relative;height:46px;cursor:pointer}
+.tl .track{position:absolute;left:0;right:0;top:26px;height:4px;background:#222c43;border-radius:2px}
+.tl .done{position:absolute;left:0;top:26px;height:4px;background:var(--blue);border-radius:2px}
+.tl .tick{position:absolute;top:12px;width:2px;height:12px;border-radius:1px;opacity:.85}
+.tl .head{position:absolute;top:6px;width:2px;height:34px;background:#fff;box-shadow:0 0 8px #fff}
+.tl .lbl{position:absolute;top:34px;font-size:11px;color:var(--mute)}
+.counters{display:flex;gap:18px}
+.counter{text-align:center;min-width:72px}.counter b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.counter span{font-size:12px;color:var(--mute)}
+.counter.red b{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){.node.running .card,.edge.ret.on{animation:none}aside.detail{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Pipeline multi-agent · pilotage des lots</h1>
+    <div class="src" id="src">—</div>
+    <div class="sp"></div>
+    <div class="seg" id="prof"><button data-p="csee" class="on" title="Lots ferroviaires">CSEE</button><button data-p="michelin" title="Atelier">Michelin</button></div>
+    <div class="seg" id="srcSel"><button data-s="run" class="on">Dernier run</button><button data-s="demo">Démo</button></div>
+    <button class="btn" id="load" title="Charger un events.jsonl (ou glisser-déposer)">Charger…</button>
+    <button class="btn" id="fit">Ajuster</button>
+    <button class="btn" id="fs">Plein écran</button>
+    <input type="file" id="file" accept=".jsonl,.json,.js" hidden>
+  </header>
+  <aside class="steps"><h2>Étapes</h2><div id="steps"></div></aside>
+  <div class="stage" id="stage">
+    <svg id="cv" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.4" fill="#1f2840"/></pattern>
+        <radialGradient id="pg"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#8fc6ff"/><stop offset="1" stop-color="#4da3ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="pgR"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ff9a9d"/><stop offset="1" stop-color="#f0565b" stop-opacity="0"/></radialGradient>
+        <radialGradient id="pgG"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#8ff0c4"/><stop offset="1" stop-color="#3ecf8e" stop-opacity="0"/></radialGradient>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3a4a6e"/></marker>
+        <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f0565b"/></marker>
+      </defs>
+      <g id="world">
+        <rect x="-4000" y="-4000" width="9000" height="9000" fill="url(#dots)"/>
+        <g id="edges"></g><g id="parts"></g><g id="nodes"></g><g id="fly"></g>
+      </g>
+    </svg>
+    <div class="hint">Molette : zoom · glisser : déplacer · clic sur un nœud : détails · déposez un events.jsonl ici</div>
+    <div class="drop" id="drop">Déposer un fichier events.jsonl</div>
+  </div>
+  <aside class="detail" id="detail"><div class="in" id="detailIn"></div></aside>
+  <footer>
+    <div class="ctrl">
+      <button class="play" id="play" title="Lecture / pause (espace)">▶</button>
+      <div class="seg speed" id="speed"><button data-v="0.5">0,5×</button><button data-v="1" class="on">1×</button><button data-v="2">2×</button><button data-v="4">4×</button></div>
+    </div>
+    <div class="tl" id="tl"><div class="track"></div><div class="done" id="tlDone"></div><div id="ticks"></div><div class="head" id="tlHead"></div><div class="lbl" id="tlL" style="left:0">0 s</div><div class="lbl" id="tlR" style="right:0"></div></div>
+    <div class="counters">
+      <div class="counter"><b id="cF">0</b><span>fichiers traités</span></div>
+      <div class="counter"><b id="cM">0</b><span>messages</span></div>
+      <div class="counter red"><b id="cR">0</b><span>rejets du juge</span></div>
+    </div>
+  </footer>
+</div>
+<script src="latest_events.js"></script>
+<script>
+"use strict";
+/* ======================================================================
+   Visualiseur du pipeline (autonome, file://) — vanilla JS + SVG.
+   Données : window.PIPELINE_EVENTS (dernier run), démo simulée, ou events.jsonl déposé.
+   ====================================================================== */
+const NS = "http://www.w3.org/2000/svg";
+const $ = s => document.querySelector(s);
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- profils : seuls les libellés changent ---------- */
+const PROFILES = {
+  csee: { projet: "Resignalisation ligne fictive L42", srcSub: "Excel des responsables de lot",
+    lots: [["INS","Installation","Suivi_Installation_v3.xlsx"],["EUS","Essais usine","Planning_Essais_Usine.xlsx"],
+           ["ESI","Essais site","Essais_site_suivi.xlsx"],["MES","Mise en service","MES_tableau_de_bord.xlsx"],
+           ["DOC","Documentation","Livrables_Documentation.xlsx"]],
+    rep: "Direction · projet · lots" },
+  michelin: { projet: "Nouvelle ligne atelier fictive A7", srcSub: "Excel des chefs d'atelier",
+    lots: [["MON","Montage ligne","Suivi_Montage_ligne.xlsx"],["ESS","Essais machine","Planning_Essais_Machine.xlsx"],
+           ["QUA","Qualification process","Qualification_process_suivi.xlsx"],["DEM","Démarrage production","Demarrage_production_tableau.xlsx"],
+           ["DOC","Documentation atelier","Livrables_Documentation_atelier.xlsx"]],
+    rep: "Direction usine · projet · ateliers" }
+};
+
+/* ---------- icônes (traits 24×24) ---------- */
+const ICONS = {
+  sources:"M6 2h9l5 5v15H6zM14 2v6h6M9 13l4 5M13 13l-4 5",
+  planner:"M4 6h16M4 12h11M4 18h7M18 15l3 3-3 3",
+  ingestion:"M12 3v12M7 10l5 5 5-5M4 21h16",
+  mapper:"M4 7h12l-3-3M16 7l-3 3M20 17H8l3-3M8 17l3 3",
+  validator:"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5",
+  consolidation:"M12 3l9 5-9 5-9-5zM3 13l9 5 9-5",
+  kpi:"M5 20V11M11 20V5M17 20v-7M2 20h20",
+  reporter:"M5 3h10l4 4v14H5zM8 12h8M8 16h6M8 8h4",
+  judge:"M12 4v17M6 21h12M5 7h14M5 7l-3 6a3 3 0 006 0zM19 7l-3 6a3 3 0 006 0z",
+  restitution:"M3 4h18v12H3zM8 20h8M12 16v4"
+};
+const ROLES = {
+  sources:"Les fichiers Excel de suivi, un par responsable : chacun a son format (en-têtes, dates, %, onglets, cellules fusionnées).",
+  planner:"Inventorie les fichiers, associe chacun à un lot et lance un worker par fichier, en parallèle.",
+  ingestion:"Ouvre le classeur, choisit l'onglet utile, détecte la ligne d'en-tête (même sur deux lignes fusionnées) et écarte les lignes de total.",
+  mapper:"Agent LLM : propose pour chaque colonne source le champ du schéma commun, avec une confiance. Sous 0,7 : « à valider par un humain ».",
+  validator:"Normalise dates (FR, ISO, Excel), pourcentages (fraction, texte, entier) et statuts, puis applique les règles métier : les lignes aberrantes sont écartées.",
+  consolidation:"Fusionne les tâches valides des 5 lots dans un seul tableau au schéma commun.",
+  kpi:"Calcul 100 % déterministe, sans LLM : avancement pondéré par la charge, SPI, tâches en retard, lots à risque, écart de charge.",
+  reporter:"Agent LLM : rédige 3 synthèses (direction, chef de projet, chefs de lot) à partir des KPI, sans calculer.",
+  judge:"Extrait chaque nombre des synthèses et le compare aux KPI calculés (tolérance 0,5 point). Rejette et renvoie au reporter, 2 relances max.",
+  restitution:"Écrit les synthèses validées (Markdown + page HTML) et les fichiers du run."
+};
+
+/* ---------- géométrie : U (ligne 1 de gauche à droite, ligne 2 de droite à gauche) ---------- */
+const W = 214, H = 86, IW = 214, IH = 74;
+let NODES = {}, EDGES = {}, ORDER = [], LOTCODES = [];
+let profile = "csee";
+
+function layout(codes) {
+  LOTCODES = codes;
+  const y1 = 330, y2 = 840, P = PROFILES[profile];
+  const n = [
+    {id:"sources", kind:"sources", x:110, y:y1, t:"Fichiers sources", s:`${codes.length} ${P.srcSub}`, in:"left", out:"right"},
+    {id:"planner", kind:"planner", x:390, y:y1, t:"Planner", s:"Plan + répartition", in:"left", out:"right"},
+  ];
+  codes.forEach((c, i) => {
+    const lab = (P.lots[i] || [c, c])[1];
+    n.push({id:`ingestion:${c}`, kind:"ingestion", x:680, y:y1 + (i - (codes.length - 1) / 2) * 118, t:`Ingestion · ${c}`, s:lab, in:"left", out:"right", w:IW, h:IH});
+  });
+  n.push(
+    {id:"mapper", kind:"mapper", x:975, y:y1, t:"Mapping", s:"LLM · colonnes → schéma", in:"left", out:"right"},
+    {id:"validator", kind:"validator", x:1265, y:y1, t:"Validation", s:"Normalisation + règles", in:"left", out:"bottom"},
+    {id:"consolidation", kind:"consolidation", x:1265, y:y2, t:"Consolidation", s:"Schéma commun", in:"top", out:"left"},
+    {id:"kpi", kind:"kpi", x:975, y:y2, t:"KPI", s:"Déterministe · sans LLM", in:"right", out:"left"},
+    {id:"reporter", kind:"reporter", x:680, y:y2, t:"Reporter", s:P.rep, in:"right", out:"left"},
+    {id:"judge", kind:"judge", x:390, y:y2, t:"Juge", s:"Vérifie chaque chiffre", in:"right", out:"left"},
+    {id:"restitution", kind:"restitution", x:110, y:y2, t:"Restitution", s:"Synthèses validées", in:"right", out:"left"}
+  );
+  NODES = {}; ORDER = [];
+  for (const d of n) { d.w = d.w || W; d.h = d.h || H; NODES[d.id] = d; ORDER.push(d.id); }
+  EDGES = {};
+  const E = (a, b, opt = {}) => EDGES[`${a}>${b}`] = {from:a, to:b, ...opt};
+  E("sources","planner");
+  codes.forEach(c => { E("planner",`ingestion:${c}`); E(`ingestion:${c}`,"mapper"); });
+  E("mapper","validator"); E("validator","consolidation"); E("consolidation","kpi"); E("kpi","reporter");
+  E("reporter","judge"); E("judge","restitution");
+  E("judge","reporter", {ret:true, fromSide:"bottom", toSide:"bottom"});
+}
+
+function port(nd, side) {
+  const hw = nd.w / 2, hh = nd.h / 2;
+  return {left:[nd.x - hw, nd.y, -1, 0], right:[nd.x + hw, nd.y, 1, 0], top:[nd.x, nd.y - hh, 0, -1], bottom:[nd.x, nd.y + hh, 0, 1]}[side];
+}
+function edgePath(e) {
+  const a = NODES[e.from], b = NODES[e.to];
+  const p = port(a, e.fromSide || a.out), q = port(b, e.toSide || b.in);
+  const dist = Math.hypot(q[0] - p[0], q[1] - p[1]);
+  const k = e.ret ? 110 : Math.max(50, dist * 0.45);
+  return `M${p[0]},${p[1]} C${p[0] + p[2] * k},${p[1] + p[3] * k} ${q[0] + q[2] * k},${q[1] + q[3] * k} ${q[0]},${q[1]}`;
+}
+
+/* ---------- rendu SVG ---------- */
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function render() {
+  const ge = $("#edges"), gn = $("#nodes"), gp = $("#parts");
+  ge.innerHTML = gn.innerHTML = gp.innerHTML = "";
+  for (const key in EDGES) {
+    const e = EDGES[key];
+    e.el = el("path", {d: edgePath(e), class: "edge" + (e.ret ? " ret" : ""), "marker-end": e.ret ? "url(#arrR)" : "url(#arr)"}, ge);
+    e.len = e.el.getTotalLength();
+    e.parts = [0, 1, 2].map(() => el("circle", {r: 6, fill: "url(#pg)", visibility: "hidden"}, gp));
+  }
+  for (const id of ORDER) {
+    const d = NODES[id];
+    const g = el("g", {class: "node", transform: `translate(${d.x - d.w / 2},${d.y - d.h / 2})`, "data-id": id}, gn);
+    el("rect", {class: "card", width: d.w, height: d.h, rx: 14}, g);
+    el("rect", {class: "strip", width: 5, height: d.h - 24, x: 0, y: 12, rx: 2.5}, g);
+    el("rect", {class: "icbg", x: 16, y: d.h / 2 - 19, width: 38, height: 38, rx: 10}, g);
+    el("path", {class: "icon", d: ICONS[d.kind], transform: `translate(23,${d.h / 2 - 12})`}, g);
+    const top = d.h / 2 - 17;
+    const t1 = el("text", {class: "t1", x: 66, y: top + 4}, g); t1.textContent = d.t;
+    const t2 = el("text", {class: "t2", x: 66, y: top + 22}, g); t2.textContent = clip(d.s, 22);
+    d.pillBg = el("rect", {x: d.w - 82, y: d.h - 26, width: 72, height: 19, rx: 9.5, fill: "#1c2539"}, g);
+    d.pill = el("text", {class: "pill", x: d.w - 46, y: d.h - 12.5, "text-anchor": "middle", fill: "#8f9bb3"}, g);
+    d.dur = el("text", {class: "dur", x: 66, y: d.h - 12}, g);
+    d.sub = t2;
+    d.g = g;
+    g.addEventListener("click", ev => { ev.stopPropagation(); select(id); });
+  }
+  buildSidebar();
+  paintAll();
+}
+const clip = (s, n) => (s && s.length > n ? s.slice(0, n - 1) + "…" : s || "");
+
+/* ---------- état de lecture ---------- */
+const ST_LABEL = {idle:"en attente", running:"en cours", ok:"ok", rejected:"rejeté", error:"erreur"};
+const ST_COLOR = {idle:["#1c2539","#8f9bb3"], running:["#13345c","#9ccbff"], ok:["#11392b","#7fe3b5"], rejected:["#45181b","#ff9a9d"], error:["#45181b","#ff9a9d"]};
+let EVENTS = [], SCHED = [], TOTAL = 1, idx = 0, playT = 0, playing = false, speed = 1;
+let S = {}, counters = {f: 0, m: 0, r: 0}, anims = [], meta = {}, relance = false;
+
+function resetState() {
+  S = {}; for (const id of ORDER) S[id] = {status: "idle", running: 0, starts: [], ends: [], logs: [], outputs: [], msgsIn: [], first: null, last: null};
+  counters = {f: 0, m: 0, r: 0}; anims.forEach(a => a.kill && a.kill()); anims = []; relance = false;
+  for (const k in EDGES) EDGES[k].until = -1;
+}
+
+/* Calendrier d'affichage : conserve l'ordre et la simultanéité, étire les durées réelles (souvent < 1 s). */
+function schedule(evs) {
+  const s = evs.slice().sort((a, b) => a.t - b.t || a.seq - b.seq);
+  const out = []; let d = 0;
+  // écart affiché ~ racine du temps réel : les appels LLM restent visibles sans figer l'écran
+  const gaps = s.map((e, i) => { if (!i) return 0; const dt = e.t - s[i - 1].t;
+    return dt < 0.004 ? -1 : Math.max(e.type === "message" ? 260 : 180, 3000 * Math.sqrt(dt)); });
+  const sum = gaps.reduce((a, g) => a + Math.max(0, g), 0) || 1;
+  const f = Math.min(3, Math.max(0.4, 26000 / sum));       // cible : ~26 s à 1x
+  s.forEach((e, i) => { d += gaps[i] < 0 ? 70 : gaps[i] * f; out.push({e, d}); });
+  return out;
+}
+
+function nodeOf(e) { return e.node && NODES[e.node] ? e.node : null; }
+
+/* Applique un événement à l'état ; anim = false lors d'un saut dans la timeline. */
+function apply(e, anim) {
+  const id = nodeOf(e);
+  const log = (nid, txt) => S[nid] && S[nid].logs.push({t: e.t, txt});
+  switch (e.type) {
+    case "run_start":
+      meta = {run_id: e.run_id, profile: e.profile, mode: e.mode, model: e.model, date: e.date_statut};
+      S.sources.status = "running"; log("sources", `run ${e.run_id} démarré (mode ${e.mode})`); break;
+    case "agent_start":
+      if (!id) break;
+      S[id].running++; S[id].status = "running"; S[id].starts.push(e.t); S[id].first ??= e.t;
+      log(id, `▶ ${e.agent}${e.file ? " · " + e.file : ""}${e.attempt != null ? " · essai " + (e.attempt + 1) : ""}`);
+      if (id === "planner") { S.sources.status = "ok"; }
+      break;
+    case "agent_end":
+      if (!id) break;
+      S[id].running = Math.max(0, S[id].running - 1); S[id].ends.push(e.t); S[id].last = e.t;
+      S[id].outputs.push(e);
+      if (S[id].running === 0) S[id].status = e.status === "rejected" ? "rejected" : e.status === "error" ? "error" : "ok";
+      log(id, `■ ${e.status} en ${e.duration_ms} ms${e.file ? " · " + e.file : ""}`);
+      if (id.startsWith("ingestion:") && e.output) NODES[id].subOverride = `${e.output.n_rows} lignes · l.${e.output.header_row}`;
+      break;
+    case "file_ingested":
+      counters.f++; break;
+    case "message": {
+      counters.m++;
+      const key = `${e.from}>${e.to}`, edge = EDGES[key];
+      if (S[e.to]) S[e.to].msgsIn.push(e);
+      if (S[e.from]) log(e.from, `✉ → ${e.to} : ${e.resume}`);
+      if (e.from === "reporter" && e.to === "judge" && relance) { edge && (edge.green = true); }
+      if (edge) {
+        edge.until = playT + 1500;
+        if (anim && !REDUCED) {
+          const color = edge.ret ? "red" : edge.green ? "green" : "";
+          bubble(edge, e.resume, color);
+          if (e.from === "planner" && e.to.startsWith("ingestion:")) flyFile(e.to);
+        }
+      }
+      break; }
+    case "judge_reject":
+      counters.r++; relance = true;
+      S.judge.status = "rejected";
+      log("judge", `✗ rejet : ${(e.errors || []).length} chiffre(s) faux`); break;
+    case "judge_accept":
+      S.judge.status = "ok"; log("judge", `✓ validé (${e.checked} chiffres vérifiés)`); break;
+    case "run_end":
+      log("restitution", `run terminé en ${e.duration_s} s`); break;
+  }
+}
+
+/* ---------- animations : bulles, fichiers volants, particules ---------- */
+function bubble(edge, text, color) {
+  const g = el("g", {class: "bubble " + (color || "")}, $("#fly"));
+  const r = el("rect", {rx: 10, height: 28}, g);
+  const t = el("text", {x: 11, y: 19}, g); t.textContent = clip(text, 46);
+  const w = t.getComputedTextLength() + 22; r.setAttribute("width", w);
+  const a = {dur: 1700, el: 0, kill: () => g.remove(), step(p) {
+    const pt = edge.el.getPointAtLength(edge.len * (0.15 + 0.7 * p));
+    g.setAttribute("transform", `translate(${pt.x - w / 2},${pt.y - 40})`);
+    g.setAttribute("opacity", p < .12 ? p / .12 : p > .85 ? (1 - p) / .15 : 1);
+  }};
+  anims.push(a);
+}
+function flyFile(target) {
+  const e1 = EDGES["sources>planner"], e2 = EDGES[`planner>${target}`];
+  if (!e1 || !e2) return;
+  const g = el("g", {}, $("#fly"));
+  el("rect", {x: -13, y: -16, width: 26, height: 32, rx: 4, fill: "#21a366", stroke: "#7fe3b5", "stroke-width": 1}, g);
+  const t = el("text", {x: 0, y: 6, "text-anchor": "middle", fill: "#fff", style: "font:700 14px system-ui"}, g); t.textContent = "X";
+  const L = e1.len + e2.len;
+  anims.push({dur: 1300, el: 0, kill: () => g.remove(), step(p) {
+    const s = p * L;
+    const pt = s < e1.len ? e1.el.getPointAtLength(s) : e2.el.getPointAtLength(s - e1.len);
+    g.setAttribute("transform", `translate(${pt.x},${pt.y}) scale(${0.8 + 0.3 * Math.sin(p * Math.PI)})`);
+    g.setAttribute("opacity", p > .9 ? (1 - p) * 10 : 1);
+  }});
+}
+function stepParticles() {
+  const now = playT;
+  for (const k in EDGES) {
+    const e = EDGES[k], on = e.until > now && !REDUCED;
+    e.el.classList.toggle("on", e.until > now);
+    e.parts.forEach((c, i) => {
+      if (!on) { c.setAttribute("visibility", "hidden"); return; }
+      const ph = ((now / 900) + i / 3) % 1;
+      const pt = e.el.getPointAtLength(e.len * ph);
+      c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y);
+      c.setAttribute("fill", e.ret ? "url(#pgR)" : e.green ? "url(#pgG)" : "url(#pg)");
+      c.setAttribute("visibility", "visible");
+    });
+  }
+}
+
+/* ---------- peinture de l'état ---------- */
+function fmtDur(s) { if (!s.first && s.first !== 0) return ""; const end = s.running ? null : s.last; if (end == null) return "…"; const ms = (end - s.first) * 1000; return ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(2)} s`; }
+function paintAll() {
+  for (const id of ORDER) {
+    const d = NODES[id], s = S[id] || {status: "idle"};
+    d.g.setAttribute("class", `node ${s.status}${selected === id ? " sel" : ""}`);
+    d.pill.textContent = ST_LABEL[s.status];
+    d.pillBg.setAttribute("fill", ST_COLOR[s.status][0]); d.pill.setAttribute("fill", ST_COLOR[s.status][1]);
+    d.dur.textContent = s.starts && s.starts.length ? fmtDur(s) + (id === "mapper" && s.starts.length > 1 ? ` · ×${s.starts.length}` : "") : "";
+    d.sub.textContent = clip(d.subOverride || d.s, 22);
+  }
+  // barre latérale
+  for (const row of document.querySelectorAll(".step")) {
+    const ids = row.dataset.ids.split(",");
+    const sts = ids.map(i => (S[i] || {status: "idle"}).status);
+    const st = sts.includes("rejected") ? "rejected" : sts.includes("running") ? "running" : sts.every(x => x === "ok") ? "ok" : sts.some(x => x !== "idle") ? "running" : "idle";
+    const stEl = row.querySelector(".st"); stEl.textContent = ST_LABEL[st]; stEl.className = "st " + st;
+    const firsts = ids.map(i => S[i]?.first).filter(x => x != null), lasts = ids.map(i => S[i]?.last).filter(x => x != null);
+    row.querySelector(".du").textContent = firsts.length && lasts.length && st !== "running" ? `${Math.round((Math.max(...lasts) - Math.min(...firsts)) * 1000)} ms` : "";
+    row.classList.toggle("sel", ids.includes(selected));
+  }
+  $("#cF").textContent = counters.f; $("#cM").textContent = counters.m; $("#cR").textContent = counters.r;
+  const p = Math.min(1, playT / TOTAL);
+  $("#tlDone").style.width = (p * 100) + "%"; $("#tlHead").style.left = `calc(${p * 100}% - 1px)`;
+  $("#tlL").textContent = `${(playT / 1000).toFixed(1)} s`;
+  if (selected && detailDirty) { renderDetail(selected); detailDirty = false; }
+}
+function buildSidebar() {
+  const box = $("#steps"); box.innerHTML = "";
+  const P = PROFILES[profile];
+  const rows = [["sources", "Fichiers sources", ["sources"]], ["planner", "Planner", ["planner"]],
+    ["ingestion", `Ingestion ×${LOTCODES.length}`, LOTCODES.map(c => `ingestion:${c}`)]];
+  LOTCODES.forEach((c, i) => rows.push(["ingestion", `${c} · ${(P.lots[i] || [c, c])[1]}`, [`ingestion:${c}`], true]));
+  rows.push(["mapper", "Mapping", ["mapper"]], ["validator", "Validation", ["validator"]], ["consolidation", "Consolidation", ["consolidation"]],
+    ["kpi", "KPI", ["kpi"]], ["reporter", "Reporter", ["reporter"]], ["judge", "Juge", ["judge"]], ["restitution", "Restitution", ["restitution"]]);
+  for (const [kind, name, ids, sub] of rows) {
+    const r = document.createElement("div"); r.className = "step" + (sub ? " sub" : ""); r.dataset.ids = ids.join(",");
+    r.innerHTML = `${sub ? "" : `<div class="ic"><svg viewBox="0 0 24 24"><path d="${ICONS[kind]}"/></svg></div>`}<div class="nm" title="${name}">${name}<span class="du"></span></div><div class="st">en attente</div>`;
+    r.onclick = () => select(ids[0], true);
+    box.appendChild(r);
+  }
+}
+
+/* ---------- panneau de détail ---------- */
+let selected = null, detailDirty = false;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const pretty = o => esc(JSON.stringify(o, null, 2)).slice(0, 5000);
+function select(id, center) {
+  selected = id; detailDirty = true; $("#detail").classList.add("open"); paintAll();
+  if (center) centerOn(id);
+}
+function renderDetail(id) {
+  const d = NODES[id], s = S[id];
+  if (!d) return;
+  const last = s.outputs.at(-1) || {};
+  let h = `<h3><svg viewBox="0 0 24 24" width="22" height="22" style="stroke:#dfe7f5;fill:none;stroke-width:1.8"><path d="${ICONS[d.kind]}"/></svg>${esc(d.t)}<button class="close" id="cls">×</button></h3>`;
+  h += `<div class="role">${esc(ROLES[d.kind])}</div>`;
+  h += `<h4>Exécution</h4><div class="kv"><span>Statut</span><span>${ST_LABEL[s.status]}</span><span>Durée</span><span>${fmtDur(s) || "—"}</span>` +
+       `<span>Exécutions</span><span>${s.starts.length}</span><span>Messages reçus</span><span>${s.msgsIn.length}</span></div>`;
+  if (s.msgsIn.length) h += `<h4>Entrées</h4><pre>${s.msgsIn.slice(-6).map(m => esc(`${m.from} → ${m.resume}  (${m.payload_size} o)`)).join("\n")}</pre>`;
+  if (id === "mapper") {
+    h += `<h4>Mapping colonne source → champ cible</h4>`;
+    for (const o of s.outputs) {
+      const rows = (o.output && o.output.mapping) || [];
+      h += `<div style="margin:8px 0 2px;font-weight:600">${esc(o.file)}</div><table class="map"><tr><th>Source</th><th>Champ</th><th>Confiance</th></tr>` +
+        rows.map(r => `<tr><td>${esc(r.source)}</td><td>${r.target ? esc(r.target) : '<span style="color:#8f9bb3">ignorée</span>'}</td>` +
+          `<td><div class="conf"><i class="${r.confidence < .7 ? "low" : ""}" style="width:${Math.round(r.confidence * 54)}px"></i>${r.confidence.toFixed(2)}${r.a_valider ? ' <span class="tag">à valider</span>' : ""}</div></td></tr>`).join("") + `</table>`;
+    }
+    if (!s.outputs.length) h += `<div class="role">En attente des réponses du LLM…</div>`;
+  } else if (last.output) {
+    h += `<h4>Sorties</h4><pre>${pretty(last.output)}</pre>`;
+  }
+  const pr = s.outputs.map(o => o.prompt_excerpt).filter(Boolean).at(-1);
+  if (pr) h += `<h4>Extrait du prompt</h4><pre>${esc(pr)}</pre>`;
+  if (last.erreur_injectee) h += `<h4>Erreur injectée (démo du juge)</h4><pre>${pretty(last.erreur_injectee)}</pre>`;
+  h += `<h4>Journal</h4><div class="logs">${s.logs.map(l => `<div><b>${l.t.toFixed(3)} s</b> ${esc(l.txt)}</div>`).join("") || '<div>—</div>'}</div>`;
+  $("#detailIn").innerHTML = h;
+  $("#cls").onclick = () => { selected = null; $("#detail").classList.remove("open"); paintAll(); };
+}
+
+/* ---------- vue : zoom, déplacement, centrage ---------- */
+let view = {x: 0, y: 0, k: 1}, viewAnim = null;
+function applyView() { $("#world").setAttribute("transform", `translate(${view.x},${view.y}) scale(${view.k})`); }
+function bbox() { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const id of ORDER) { const n = NODES[id]; a = Math.min(a, n.x - n.w / 2); b = Math.min(b, n.y - n.h / 2 - 50); c = Math.max(c, n.x + n.w / 2); d = Math.max(d, n.y + n.h / 2 + 130); } return [a, b, c, d]; }
+function fit(animate) {
+  const r = $("#cv").getBoundingClientRect(), [a, b, c, d] = bbox(), pad = 30;
+  const k = Math.min((r.width - 2 * pad) / (c - a), (r.height - 2 * pad) / (d - b), 1.25);
+  goTo({k, x: (r.width - (c - a) * k) / 2 - a * k, y: (r.height - (d - b) * k) / 2 - b * k}, animate);
+}
+function centerOn(id) {
+  const r = $("#cv").getBoundingClientRect(), n = NODES[id], k = Math.max(view.k, 0.9);
+  goTo({k, x: r.width / 2 - n.x * k, y: r.height / 2 - n.y * k}, true);
+}
+function goTo(t, animate) {
+  if (!animate || REDUCED) { view = t; applyView(); return; }
+  const from = {...view}, t0 = performance.now();
+  viewAnim = now => { const p = Math.min(1, (now - t0) / 450), q = 1 - Math.pow(1 - p, 3);
+    view = {x: from.x + (t.x - from.x) * q, y: from.y + (t.y - from.y) * q, k: from.k + (t.k - from.k) * q}; applyView(); if (p >= 1) viewAnim = null; };
+}
+(function interactions() {
+  const svg = $("#cv"); let drag = null;
+  svg.addEventListener("wheel", ev => { ev.preventDefault(); const r = svg.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+    const k2 = Math.min(2.5, Math.max(0.25, view.k * Math.exp(-ev.deltaY * 0.0015)));
+    view = {k: k2, x: mx - (mx - view.x) * k2 / view.k, y: my - (my - view.y) * k2 / view.k}; applyView(); }, {passive: false});
+  svg.addEventListener("pointerdown", ev => { if (ev.target.closest(".node")) return; drag = {x: ev.clientX, y: ev.clientY, vx: view.x, vy: view.y}; svg.classList.add("drag"); svg.setPointerCapture(ev.pointerId); });
+  svg.addEventListener("pointermove", ev => { if (!drag) return; view.x = drag.vx + ev.clientX - drag.x; view.y = drag.vy + ev.clientY - drag.y; applyView(); });
+  svg.addEventListener("pointerup", () => { drag = null; svg.classList.remove("drag"); });
+  addEventListener("resize", () => fit(false));
+})();
+
+/* ---------- timeline et lecture ---------- */
+const TICK = {agent_start: "#4da3ff", agent_end: "#3ecf8e", message: "#a78bfa", judge_reject: "#f0565b", judge_accept: "#3ecf8e", file_ingested: "#f5a524", run_start: "#ffffff", run_end: "#ffffff"};
+function buildTimeline() {
+  const box = $("#ticks"); box.innerHTML = "";
+  for (const {e, d} of SCHED) {
+    const t = document.createElement("div"); t.className = "tick";
+    const big = e.type.startsWith("judge") || e.type.startsWith("run");
+    t.style.cssText = `left:${(d / TOTAL) * 100}%;background:${TICK[e.type] || "#888"};${big ? "height:20px;top:6px;width:3px" : ""}`;
+    t.title = `${(d / 1000).toFixed(1)} s · ${e.type}${e.node ? " · " + e.node : ""}${e.resume ? " · " + e.resume : ""}`;
+    box.appendChild(t);
+  }
+  $("#tlR").textContent = `${(TOTAL / 1000).toFixed(0)} s`;
+}
+function seek(t) {
+  resetState(); for (const id of ORDER) NODES[id].subOverride = null;
+  playT = t; idx = 0;
+  while (idx < SCHED.length && SCHED[idx].d <= t) apply(SCHED[idx++].e, false);
+  for (const k in EDGES) EDGES[k].until = -1;
+  detailDirty = true; paintAll(); stepParticles();
+}
+$("#tl").addEventListener("click", ev => { const r = $("#tl").getBoundingClientRect(); seek(((ev.clientX - r.left) / r.width) * TOTAL); });
+function setPlaying(p) { playing = p; $("#play").textContent = p ? "❚❚" : "▶"; if (p && idx >= SCHED.length) seek(0); }
+$("#play").onclick = () => setPlaying(!playing);
+addEventListener("keydown", ev => { if (ev.code === "Space") { ev.preventDefault(); setPlaying(!playing); } });
+document.querySelectorAll("#speed button").forEach(b => b.onclick = () => {
+  speed = +b.dataset.v; document.querySelectorAll("#speed button").forEach(x => x.classList.toggle("on", x === b)); });
+
+let lastNow = performance.now();
+function loop(now) {
+  const dt = Math.min(100, now - lastNow); lastNow = now;
+  if (viewAnim) viewAnim(now);
+  if (playing) {
+    playT += dt * speed;
+    let changed = false;
+    while (idx < SCHED.length && SCHED[idx].d <= playT) { apply(SCHED[idx++].e, true); changed = true; }
+    if (changed) detailDirty = true;
+    if (idx >= SCHED.length && playT > TOTAL + 1500) setPlaying(false);
+  }
+  for (const a of anims) { if (playing || REDUCED) a.el += dt * speed; a.step(Math.min(1, a.el / a.dur)); if (a.el >= a.dur) a.kill(); }
+  anims = anims.filter(a => a.el < a.dur);
+  stepParticles(); paintAll();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- sources de données ---------- */
+function codesFrom(evs) {
+  const c = []; for (const e of evs) if (e.type === "message" && e.from === "planner" && e.to?.startsWith("ingestion:")) { const k = e.to.split(":")[1]; if (!c.includes(k)) c.push(k); }
+  return c.length ? c : PROFILES[profile].lots.map(l => l[0]);
+}
+function load(evs, label) {
+  EVENTS = evs;
+  const prof = evs.find(e => e.type === "run_start")?.profile;
+  if (prof && PROFILES[prof]) setProfile(prof, false);
+  layout(codesFrom(evs)); render();
+  SCHED = schedule(evs); TOTAL = Math.max(1000, (SCHED.at(-1)?.d || 0) + 800);
+  buildTimeline(); seek(0); fit(false);
+  $("#src").innerHTML = label;
+  setPlaying(true);
+}
+function loadRun() {
+  const evs = window.PIPELINE_EVENTS;
+  if (!Array.isArray(evs) || !evs.length) { loadDemo(); return; }
+  const rs = evs.find(e => e.type === "run_start") || {}, re = evs.find(e => e.type === "run_end") || {};
+  load(evs, `Dernier run · <b>${esc(rs.run_id || "?")}</b> · ${esc(rs.profile || "")} · mode ${esc(rs.mode || "?")} · ${re.duration_s ?? "?"} s réelles`);
+}
+function loadDemo() { load(demoEvents(profile), `<b>Démo simulée</b> · profil ${profile} (aucun fichier latest_events.js chargé)`); }
+function setProfile(p, reload = true) {
+  profile = p; document.querySelectorAll("#prof button").forEach(b => b.classList.toggle("on", b.dataset.p === p));
+  if (reload) {
+    if ($("#srcSel .on").dataset.s === "demo") loadDemo();
+    else { const keep = playT; layout(LOTCODES); render(); seek(keep); fit(false); }
+  }
+}
+document.querySelectorAll("#prof button").forEach(b => b.onclick = () => setProfile(b.dataset.p));
+document.querySelectorAll("#srcSel button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#srcSel button").forEach(x => x.classList.toggle("on", x === b));
+  b.dataset.s === "demo" ? loadDemo() : loadRun(); });
+
+/* glisser-déposer / chargement d'un events.jsonl */
+function parseEvents(text) {
+  const t = text.trim();
+  if (t.startsWith("//") || t.startsWith("window")) { const i = t.indexOf("["); return JSON.parse(t.slice(i, t.lastIndexOf("]") + 1)); }
+  if (t.startsWith("[")) return JSON.parse(t);
+  return t.split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l));
+}
+function readFile(f) {
+  const r = new FileReader();
+  r.onload = () => { try { const evs = parseEvents(r.result); load(evs, `Fichier déposé · <b>${esc(f.name)}</b> · ${evs.length} événements`); }
+    catch (err) { $("#src").textContent = "Fichier illisible : " + err.message; } };
+  r.readAsText(f);
+}
+const stage = $("#stage");
+stage.addEventListener("dragover", ev => { ev.preventDefault(); $("#drop").classList.add("on"); });
+stage.addEventListener("dragleave", ev => { if (ev.target === $("#drop")) $("#drop").classList.remove("on"); });
+stage.addEventListener("drop", ev => { ev.preventDefault(); $("#drop").classList.remove("on"); const f = ev.dataTransfer.files[0]; if (f) readFile(f); });
+$("#load").onclick = () => $("#file").click();
+$("#file").onchange = ev => ev.target.files[0] && readFile(ev.target.files[0]);
+$("#fit").onclick = () => fit(true);
+$("#fs").onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) { /* navigateur sans plein écran */ } };
+
+/* ---------- événements simulés réalistes (si aucun run n'est chargé) ---------- */
+function demoEvents(p) {
+  const P = PROFILES[p], ev = []; let t = 0, seq = 0;
+  const E = (type, o = {}) => ev.push({seq: seq++, t: +t.toFixed(3), type, run_id: "demo", ...o});
+  const cols = [["Réf.", "id_tache", .95], ["Tâche", "tache", 1], ["Pilote", "responsable", .9], ["Début prévu", "date_debut_prevue", 1], ["Fin prévue", "date_fin_prevue", 1],
+    ["Fin réelle", "date_fin_reelle", 1], ["% réalisé", "avancement_pct", .95], ["Heures prévues", "charge_prevue_h", 1], ["Heures passées", "charge_consommee_h", 1], ["État", "statut", .95], ["Remarques", "commentaire", .95]];
+  const abbr = [["N°", "id_tache", .65], ["Libellé", "tache", .95], ["Resp.", "responsable", .78], ["Site", null, .8], ["Déb. prév.", "date_debut_prevue", .76], ["Fin prév.", "date_fin_prevue", .76],
+    ["Fin réal.", "date_fin_reelle", .76], ["Avct", "avancement_pct", .62], ["Ch. prév.", "charge_prevue_h", .74], ["Ch. cons.", "charge_consommee_h", .74], ["Statut", "statut", 1], ["Obs.", "commentaire", .62]];
+  E("run_start", {profile: p, mode: "démo", model: "simulé", date_statut: "2026-12-11"});
+  t += .01; E("agent_start", {node: "planner", agent: "planner"}); t += .002;
+  E("agent_end", {node: "planner", agent: "planner", status: "ok", duration_ms: 2, output: {fichiers: P.lots.map(l => l[2])}});
+  P.lots.forEach(l => E("message", {from: "planner", to: `ingestion:${l[0]}`, resume: `${l[2]} → lot ${l[1]}`, payload_size: 190}));
+  t += .01; P.lots.forEach(l => E("agent_start", {node: `ingestion:${l[0]}`, agent: "ingestion", file: l[2]}));
+  P.lots.forEach((l, i) => { t += .004; const rows = i === 2 ? 10 : 9;
+    E("agent_end", {node: `ingestion:${l[0]}`, agent: "ingestion", file: l[2], status: "ok", duration_ms: 12 + i * 3, output: {sheet: i === 1 ? "Planning" : "Suivi", header_row: [1, 4, 1, 1, 3][i], header_rows: i === 2 ? 2 : 1, n_rows: rows}});
+    E("file_ingested", {file: l[2], id_lot: l[0], rows});
+    E("message", {from: `ingestion:${l[0]}`, to: "mapper", resume: `${l[2]} : ${rows} lignes`, payload_size: 900});
+    E("agent_start", {node: "mapper", agent: "mapper", file: l[2]}); });
+  t += .24;
+  P.lots.forEach((l, i) => { t += .003; const m = (i === 3 ? abbr : cols).map(([s, tg, c]) => ({source: s, target: tg, confidence: c, a_valider: c < .7}));
+    const nv = m.filter(x => x.a_valider).length;
+    E("agent_end", {node: "mapper", agent: "mapper", file: l[2], status: "ok", duration_ms: 251, output: {mapping: m}, prompt_excerpt: "Tu es l'agent Mapper… Associe chaque colonne à UN champ du schéma commun…"});
+    E("message", {from: "mapper", to: "validator", resume: `${l[0]} : ${m.filter(x => x.target).length} colonnes mappées, ${nv} à valider`, payload_size: 1500});
+    E("agent_start", {node: "validator", agent: "validator", file: l[2]}); t += .002;
+    E("agent_end", {node: "validator", agent: "validator", file: l[2], status: "ok", duration_ms: 2, output: {taches_valides: 9, anomalies: i === 2 ? [{id_tache: `${l[0]}-010`, raisons: ["avancement_pct = 180 hors [0, 100]"]}] : []}});
+    E("message", {from: "validator", to: "consolidation", resume: `${l[0]} : 9 tâches valides, ${i === 2 ? 1 : 0} ligne(s) aberrante(s)`, payload_size: 3000}); });
+  t += .01; E("agent_start", {node: "consolidation", agent: "consolidation"}); t += .004;
+  E("agent_end", {node: "consolidation", agent: "consolidation", status: "ok", duration_ms: 4, output: {taches: 45, anomalies: 1}});
+  E("message", {from: "consolidation", to: "kpi", resume: "45 tâches consolidées (1 écartée)", payload_size: 15000});
+  E("agent_start", {node: "kpi", agent: "kpi"}); t += .006;
+  E("agent_end", {node: "kpi", agent: "kpi", status: "ok", duration_ms: 6, output: {global: {avancement_pondere_pct: 59.7, spi: 0.95, nb_taches_en_retard: 2}, lots_a_risque: [P.lots[2][0]]}});
+  E("message", {from: "kpi", to: "reporter", resume: `Avancement 59,7 %, SPI 0,95, lot(s) à risque : ${P.lots[2][0]}`, payload_size: 4000});
+  const rep = a => { E("agent_start", {node: "reporter", agent: "reporter", attempt: a}); t += .25;
+    E("agent_end", {node: "reporter", agent: "reporter", attempt: a, status: "ok", duration_ms: 251, output: {sections: ["direction", "projet", "lots"]}, ...(a === 0 ? {erreur_injectee: {juste: 59.7, injecte: 65.7}} : {})});
+    E("message", {from: "reporter", to: "judge", resume: `3 synthèses rédigées (essai ${a + 1})`, payload_size: 4200}); E("agent_start", {node: "judge", agent: "judge", attempt: a}); t += .004; };
+  rep(0);
+  E("agent_end", {node: "judge", agent: "judge", attempt: 0, status: "rejected", duration_ms: 4, output: {ok: false, chiffres_verifies: 78, erreurs: [{valeur: "65,7", message: "« 65,7 % » ne correspond à aucun KPI calculé"}]}});
+  E("judge_reject", {attempt: 0, checked: 78, errors: [{valeur: "65,7"}]});
+  E("message", {from: "judge", to: "reporter", resume: "1 chiffre(s) faux : « 65,7 » — relance 1/2", payload_size: 400});
+  t += .01; rep(1);
+  E("agent_end", {node: "judge", agent: "judge", attempt: 1, status: "ok", duration_ms: 4, output: {ok: true, chiffres_verifies: 78, erreurs: []}});
+  E("judge_accept", {attempt: 1, checked: 78});
+  E("message", {from: "judge", to: "restitution", resume: "78 chiffres vérifiés, 0 erreur — validé", payload_size: 0});
+  E("agent_start", {node: "restitution", agent: "restitution"}); t += .003;
+  E("agent_end", {node: "restitution", agent: "restitution", status: "ok", duration_ms: 3, output: {fichiers: ["synthese_direction.md", "synthese_projet.md", "synthese_lots.md", "synthese.html"]}});
+  t += .002; E("run_end", {duration_s: +t.toFixed(2)});
+  return ev;
+}
+
+/* ---------- démarrage ---------- */
+layout(PROFILES.csee.lots.map(l => l[0])); render(); resetState();
+try { loadRun(); } catch (err) { console.warn("Run illisible, bascule sur la démo :", err); loadDemo(); }
+// ancre #t=secondes&n=noeud : saut direct (captures, démo)
+const hashT = /t=([\d.]+)/.exec(location.hash);
+if (hashT) { setPlaying(false); seek(+hashT[1] * 1000); }
+const hashN = /n=([\w:]+)/.exec(location.hash);
+if (hashN && NODES[hashN[1]]) select(hashN[1]);
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

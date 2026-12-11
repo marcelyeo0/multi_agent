@@ -6,7 +6,7 @@ window.TRACKING = {
   "project": "Copilote multi-agent — pilotage des lots projets",
   "branch": "csee-pilotage-lots",
   "repo": "https://github.com/marcelyeo0/multi_agent",
-  "updated_at": "2026-12-11T09:53:16+01:00",
+  "updated_at": "2026-12-11T11:19:17+01:00",
   "deadlines": [
     {
       "label": "Michelin — digitalisation",
@@ -65,7 +65,8 @@ window.TRACKING = {
         }
       ],
       "note": "13 champs typés (12 demandés + id_tache), 5 règles métier. README racine converti UTF-16 → UTF-8 (contenu conservé). P1 : id_lot passe d'enum à pattern ^[A-Z]{3}$ pour le profil michelin.",
-      "commit": "1640d04"
+      "commit": "1640d04",
+      "finished_at": "2026-12-11T09:36:00+01:00"
     },
     {
       "id": "P1",
@@ -350,7 +351,7 @@ window.TRACKING = {
         }
       ],
       "note": "Bench 5 runs × 2 profils : 0 chiffre faux en synthèse finale, taux de rejet du juge 0,5 (1 rejet sur 2 essais : l'erreur injectée, ex. 65,7 % au lieu de 59,7 %, est rattrapée à chaque run). 78 chiffres vérifiés par run (CSEE). Repli sur gabarit déterministe testé après 2 relances. Juge déterministe : tolérance 0,5 pt (% et h), 0,005 (SPI), exact (comptes, jours). pytest : 30/30.",
-      "commit": null,
+      "commit": "1e4d9c5",
       "finished_at": "2026-12-11T09:53:15+01:00"
     },
     {
@@ -359,40 +360,41 @@ window.TRACKING = {
       "when": "dim. aprem",
       "start": "2026-12-13T14:00:00+01:00",
       "end": "2026-12-13T18:00:00+01:00",
-      "status": "todo",
+      "status": "done",
       "actions": [
         {
           "label": "Synthèses HTML/Markdown dans runs/<id>/",
-          "done": false
+          "done": true
         },
         {
           "label": "viz/pipeline.html finalisé",
-          "done": false
+          "done": true
         },
         {
           "label": "viz/tracking.html finalisé",
-          "done": false
+          "done": true
         }
       ],
       "indicators": [
         {
           "label": "Erreurs console en file://",
           "target": 0,
-          "measured": null,
+          "measured": 0,
           "unit": "erreurs",
-          "status": "pending",
+          "status": "met",
           "lower_is_better": true
         },
         {
           "label": "Vue direction tient en un écran",
           "target": 1,
-          "measured": null,
+          "measured": 1,
           "unit": "bool",
-          "status": "pending"
+          "status": "met"
         }
       ],
-      "note": "",
-      "commit": null
+      "note": "Contrôle par Edge headless (--enable-logging), méthode validée sur une page témoin qui remonte bien ses 2 erreurs. 0 erreur sur pipeline.html (début, saut à 20 s avec panneau juge, mode démo sans latest_events.js), tracking.html et runs/example/synthese.html. Vue direction capturée à 1366×768 : tient sur un écran sans défilement. Animations sur requestAnimationFrame et prefers-reduced-motion respecté.",
+      "commit": null,
+      "finished_at": "2026-12-11T11:19:17+01:00"
     },
     {
       "id": "P8",
