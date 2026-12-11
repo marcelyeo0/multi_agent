@@ -1,0 +1,12 @@
+[
+  {
+    "id_tache": "ESI-010",
+    "fichier": "Essais_site_suivi.xlsx",
+    "ref_source": "ES-10",
+    "tache": "Essais complémentaires",
+    "raisons": [
+      "avancement_pct = 180 hors [0, 100]",
+      "charge consommée 950 h > 3 x charge prévue 40 h"
+    ]
+  }
+]

@@ -1,0 +1,127 @@
+{
+  "date_statut": "2026-12-11",
+  "seuil_spi_risque": 0.9,
+  "global": {
+    "nb_taches": 45,
+    "avancement_pondere_pct": 59.7,
+    "spi": 0.95,
+    "ev_h": 2308.0,
+    "pv_h": 2441.1,
+    "charge_prevue_h": 3864.0,
+    "charge_consommee_h": 2450.0,
+    "ecart_charge_h": 142.0,
+    "nb_taches_en_retard": 2
+  },
+  "lots": {
+    "INS": {
+      "nb_taches": 9,
+      "avancement_pondere_pct": 98.1,
+      "spi": 1.0,
+      "ev_h": 572.8,
+      "pv_h": 575.7,
+      "charge_prevue_h": 584.0,
+      "charge_consommee_h": 601.0,
+      "ecart_charge_h": 28.2,
+      "nb_taches_en_retard": 1,
+      "lot": "Installation",
+      "a_risque": false
+    },
+    "EUS": {
+      "nb_taches": 9,
+      "avancement_pondere_pct": 88.8,
+      "spi": 1.0,
+      "ev_h": 639.2,
+      "pv_h": 637.4,
+      "charge_prevue_h": 720.0,
+      "charge_consommee_h": 697.0,
+      "ecart_charge_h": 57.8,
+      "nb_taches_en_retard": 0,
+      "lot": "Essais usine",
+      "a_risque": false
+    },
+    "ESI": {
+      "nb_taches": 9,
+      "avancement_pondere_pct": 29.2,
+      "spi": 0.7,
+      "ev_h": 234.0,
+      "pv_h": 335.2,
+      "charge_prevue_h": 800.0,
+      "charge_consommee_h": 242.0,
+      "ecart_charge_h": 8.0,
+      "nb_taches_en_retard": 1,
+      "lot": "Essais site",
+      "a_risque": true
+    },
+    "MES": {
+      "nb_taches": 9,
+      "avancement_pondere_pct": 18.7,
+      "spi": 0.97,
+      "ev_h": 140.8,
+      "pv_h": 144.6,
+      "charge_prevue_h": 752.0,
+      "charge_consommee_h": 153.0,
+      "ecart_charge_h": 12.2,
+      "nb_taches_en_retard": 0,
+      "lot": "Mise en service",
+      "a_risque": false
+    },
+    "DOC": {
+      "nb_taches": 9,
+      "avancement_pondere_pct": 71.5,
+      "spi": 0.96,
+      "ev_h": 721.2,
+      "pv_h": 748.3,
+      "charge_prevue_h": 1008.0,
+      "charge_consommee_h": 757.0,
+      "ecart_charge_h": 35.8,
+      "nb_taches_en_retard": 0,
+      "lot": "Documentation",
+      "a_risque": false
+    }
+  },
+  "lots_a_risque": [
+    "ESI"
+  ],
+  "taches_en_retard": [
+    {
+      "id_tache": "ESI-001",
+      "id_lot": "ESI",
+      "tache": "Essais de continuité câblage",
+      "responsable": "G. Roux",
+      "date_fin_prevue": "2026-11-13",
+      "retard_j": 28,
+      "avancement_pct": 55.0
+    },
+    {
+      "id_tache": "INS-006",
+      "id_lot": "INS",
+      "tache": "Installation signaux lumineux",
+      "responsable": "B. Durand",
+      "date_fin_prevue": "2026-11-20",
+      "retard_j": 21,
+      "avancement_pct": 90.0
+    }
+  ],
+  "details": {
+    "taches_bloquees": [
+      {
+        "id_tache": "MES-002",
+        "id_lot": "MES",
+        "tache": "Formation exploitants",
+        "commentaire": "Bloqué : autorisation d'accès voie / ligne"
+      }
+    ],
+    "par_statut": {
+      "a_faire": 11,
+      "bloque": 1,
+      "en_cours": 11,
+      "termine": 22
+    },
+    "alertes_retard_5j": [
+      "ESI-001",
+      "INS-006"
+    ]
+  },
+  "projet": "Resignalisation ligne fictive L42",
+  "profil": "csee"
+}

@@ -1,0 +1,418 @@
+{
+  "Suivi_Installation_v3.xlsx": [
+    {
+      "source": "Réf.",
+      "target": "id_tache",
+      "confidence": 0.95,
+      "a_valider": false,
+      "raison": "en-tête proche de « id_tache »"
+    },
+    {
+      "source": "Tâche",
+      "target": "tache",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « tache »"
+    },
+    {
+      "source": "Pilote",
+      "target": "responsable",
+      "confidence": 0.9,
+      "a_valider": false,
+      "raison": "en-tête proche de « responsable »"
+    },
+    {
+      "source": "Début prévu",
+      "target": "date_debut_prevue",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « date_debut_prevue »"
+    },
+    {
+      "source": "Fin prévue",
+      "target": "date_fin_prevue",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « date_fin_prevue »"
+    },
+    {
+      "source": "Fin réelle",
+      "target": "date_fin_reelle",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « date_fin_reelle »"
+    },
+    {
+      "source": "% réalisé",
+      "target": "avancement_pct",
+      "confidence": 0.95,
+      "a_valider": false,
+      "raison": "en-tête proche de « avancement_pct »"
+    },
+    {
+      "source": "Heures prévues",
+      "target": "charge_prevue_h",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « charge_prevue_h »"
+    },
+    {
+      "source": "Heures passées",
+      "target": "charge_consommee_h",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « charge_consommee_h »"
+    },
+    {
+      "source": "État",
+      "target": "statut",
+      "confidence": 0.95,
+      "a_valider": false,
+      "raison": "en-tête proche de « statut »"
+    },
+    {
+      "source": "Remarques",
+      "target": "commentaire",
+      "confidence": 0.95,
+      "a_valider": false,
+      "raison": "en-tête proche de « commentaire »"
+    }
+  ],
+  "Planning_Essais_Usine.xlsx": [
+    {
+      "source": "ID",
+      "target": "id_tache",
+      "confidence": 0.9,
+      "a_valider": false,
+      "raison": "en-tête proche de « id_tache »"
+    },
+    {
+      "source": "Task",
+      "target": "tache",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « tache »"
+    },
+    {
+      "source": "Owner",
+      "target": "responsable",
+      "confidence": 0.95,
+      "a_valider": false,
+      "raison": "en-tête proche de « responsable »"
+    },
+    {
+      "source": "Planned start",
+      "target": "date_debut_prevue",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « date_debut_prevue »"
+    },
+    {
+      "source": "Planned end",
+      "target": "date_fin_prevue",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « date_fin_prevue »"
+    },
+    {
+      "source": "Actual end",
+      "target": "date_fin_reelle",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « date_fin_reelle »"
+    },
+    {
+      "source": "Progress",
+      "target": "avancement_pct",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « avancement_pct »"
+    },
+    {
+      "source": "Planned effort (h)",
+      "target": "charge_prevue_h",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « charge_prevue_h »"
+    },
+    {
+      "source": "Actual effort (h)",
+      "target": "charge_consommee_h",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « charge_consommee_h »"
+    },
+    {
+      "source": "Status",
+      "target": "statut",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « statut »"
+    },
+    {
+      "source": "Comment",
+      "target": "commentaire",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « commentaire »"
+    },
+    {
+      "source": "Priority",
+      "target": null,
+      "confidence": 0.8,
+      "a_valider": false,
+      "raison": "aucun champ du schéma ne correspond : colonne ignorée"
+    }
+  ],
+  "Essais_site_suivi.xlsx": [
+    {
+      "source": "N°",
+      "target": "id_tache",
+      "confidence": 0.65,
+      "a_valider": true,
+      "raison": "en-tête proche de « id_tache »"
+    },
+    {
+      "source": "Intitulé",
+      "target": "tache",
+      "confidence": 0.95,
+      "a_valider": false,
+      "raison": "en-tête proche de « tache »"
+    },
+    {
+      "source": "Responsable",
+      "target": "responsable",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « responsable »"
+    },
+    {
+      "source": "Planning Début",
+      "target": "date_debut_prevue",
+      "confidence": 0.95,
+      "a_valider": false,
+      "raison": "en-tête proche de « date_debut_prevue »"
+    },
+    {
+      "source": "Planning Fin",
+      "target": "date_fin_prevue",
+      "confidence": 0.9,
+      "a_valider": false,
+      "raison": "en-tête proche de « date_fin_prevue »"
+    },
+    {
+      "source": "Planning Fin réelle",
+      "target": "date_fin_reelle",
+      "confidence": 0.95,
+      "a_valider": false,
+      "raison": "en-tête proche de « date_fin_reelle »"
+    },
+    {
+      "source": "Avancement",
+      "target": "avancement_pct",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « avancement_pct »"
+    },
+    {
+      "source": "Charge (h) Prévue",
+      "target": "charge_prevue_h",
+      "confidence": 0.95,
+      "a_valider": false,
+      "raison": "en-tête proche de « charge_prevue_h »"
+    },
+    {
+      "source": "Charge (h) Consommée",
+      "target": "charge_consommee_h",
+      "confidence": 0.95,
+      "a_valider": false,
+      "raison": "en-tête proche de « charge_consommee_h »"
+    },
+    {
+      "source": "Statut",
+      "target": "statut",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « statut »"
+    },
+    {
+      "source": "Commentaire",
+      "target": "commentaire",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « commentaire »"
+    }
+  ],
+  "MES_tableau_de_bord.xlsx": [
+    {
+      "source": "N°",
+      "target": "id_tache",
+      "confidence": 0.65,
+      "a_valider": true,
+      "raison": "en-tête proche de « id_tache »"
+    },
+    {
+      "source": "Libellé",
+      "target": "tache",
+      "confidence": 0.95,
+      "a_valider": false,
+      "raison": "en-tête proche de « tache »"
+    },
+    {
+      "source": "Resp.",
+      "target": "responsable",
+      "confidence": 0.78,
+      "a_valider": false,
+      "raison": "en-tête proche de « responsable »"
+    },
+    {
+      "source": "Site",
+      "target": null,
+      "confidence": 0.8,
+      "a_valider": false,
+      "raison": "aucun champ du schéma ne correspond : colonne ignorée"
+    },
+    {
+      "source": "Déb. prév.",
+      "target": "date_debut_prevue",
+      "confidence": 0.76,
+      "a_valider": false,
+      "raison": "en-tête proche de « date_debut_prevue »"
+    },
+    {
+      "source": "Fin prév.",
+      "target": "date_fin_prevue",
+      "confidence": 0.76,
+      "a_valider": false,
+      "raison": "en-tête proche de « date_fin_prevue »"
+    },
+    {
+      "source": "Fin réal.",
+      "target": "date_fin_reelle",
+      "confidence": 0.76,
+      "a_valider": false,
+      "raison": "en-tête proche de « date_fin_reelle »"
+    },
+    {
+      "source": "Avct",
+      "target": "avancement_pct",
+      "confidence": 0.62,
+      "a_valider": true,
+      "raison": "en-tête proche de « avancement_pct »"
+    },
+    {
+      "source": "Ch. prév.",
+      "target": "charge_prevue_h",
+      "confidence": 0.74,
+      "a_valider": false,
+      "raison": "en-tête proche de « charge_prevue_h »"
+    },
+    {
+      "source": "Ch. cons.",
+      "target": "charge_consommee_h",
+      "confidence": 0.74,
+      "a_valider": false,
+      "raison": "en-tête proche de « charge_consommee_h »"
+    },
+    {
+      "source": "Statut",
+      "target": "statut",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « statut »"
+    },
+    {
+      "source": "Obs.",
+      "target": "commentaire",
+      "confidence": 0.62,
+      "a_valider": true,
+      "raison": "en-tête proche de « commentaire »"
+    }
+  ],
+  "Livrables_Documentation.xlsx": [
+    {
+      "source": "Code doc",
+      "target": "id_tache",
+      "confidence": 0.9,
+      "a_valider": false,
+      "raison": "en-tête proche de « id_tache »"
+    },
+    {
+      "source": "Livrable",
+      "target": "tache",
+      "confidence": 0.9,
+      "a_valider": false,
+      "raison": "en-tête proche de « tache »"
+    },
+    {
+      "source": "Rédacteur",
+      "target": "responsable",
+      "confidence": 0.85,
+      "a_valider": false,
+      "raison": "en-tête proche de « responsable »"
+    },
+    {
+      "source": "Date début",
+      "target": "date_debut_prevue",
+      "confidence": 0.9,
+      "a_valider": false,
+      "raison": "en-tête proche de « date_debut_prevue »"
+    },
+    {
+      "source": "Date cible",
+      "target": "date_fin_prevue",
+      "confidence": 0.85,
+      "a_valider": false,
+      "raison": "en-tête proche de « date_fin_prevue »"
+    },
+    {
+      "source": "Date livraison",
+      "target": "date_fin_reelle",
+      "confidence": 0.85,
+      "a_valider": false,
+      "raison": "en-tête proche de « date_fin_reelle »"
+    },
+    {
+      "source": "Avancement (%)",
+      "target": "avancement_pct",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « avancement_pct »"
+    },
+    {
+      "source": "Budget (h)",
+      "target": "charge_prevue_h",
+      "confidence": 0.85,
+      "a_valider": false,
+      "raison": "en-tête proche de « charge_prevue_h »"
+    },
+    {
+      "source": "Réalisé (h)",
+      "target": "charge_consommee_h",
+      "confidence": 0.85,
+      "a_valider": false,
+      "raison": "en-tête proche de « charge_consommee_h »"
+    },
+    {
+      "source": "Version",
+      "target": null,
+      "confidence": 0.8,
+      "a_valider": false,
+      "raison": "aucun champ du schéma ne correspond : colonne ignorée"
+    },
+    {
+      "source": "État doc",
+      "target": "statut",
+      "confidence": 0.9,
+      "a_valider": false,
+      "raison": "en-tête proche de « statut »"
+    },
+    {
+      "source": "Commentaires",
+      "target": "commentaire",
+      "confidence": 1.0,
+      "a_valider": false,
+      "raison": "en-tête proche de « commentaire »"
+    }
+  ]
+}

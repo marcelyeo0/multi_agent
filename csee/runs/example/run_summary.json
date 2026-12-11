@@ -1,0 +1,63 @@
+{
+  "run_id": "example",
+  "profil": "csee",
+  "mode": "mock",
+  "modele": "mock",
+  "duree_s": 0.83,
+  "fichiers": 5,
+  "taches": 45,
+  "lignes_aberrantes": [
+    "ESI-010"
+  ],
+  "colonnes_a_valider": 4,
+  "mapping_vs_verite": {
+    "ok": 58,
+    "total": 58,
+    "pct": 100.0,
+    "erreurs": []
+  },
+  "kpi_ecarts_vs_verite": 0,
+  "juge": {
+    "essais": 2,
+    "rejets": 1,
+    "taux_rejet": 0.5,
+    "erreurs_rattrapees": 1,
+    "repli_gabarit": false,
+    "chiffres_verifies": 78,
+    "chiffres_faux_final": 0
+  },
+  "kpi": {
+    "nb_taches": 45,
+    "avancement_pondere_pct": 59.7,
+    "spi": 0.95,
+    "ev_h": 2308.0,
+    "pv_h": 2441.1,
+    "charge_prevue_h": 3864.0,
+    "charge_consommee_h": 2450.0,
+    "ecart_charge_h": 142.0,
+    "nb_taches_en_retard": 2
+  },
+  "lots_a_risque": [
+    "ESI"
+  ],
+  "appels_llm": 7,
+  "sorties": {
+    "direction": "synthese_direction.md",
+    "projet": "synthese_projet.md",
+    "lots": "synthese_lots.md",
+    "html": "synthese.html"
+  },
+  "evenements": 81,
+  "agents_avec_evenements": [
+    "consolidation",
+    "ingestion",
+    "judge",
+    "kpi",
+    "mapper",
+    "planner",
+    "reporter",
+    "restitution",
+    "validator"
+  ],
+  "agents_sans_evenement": []
+}

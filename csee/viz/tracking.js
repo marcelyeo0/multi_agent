@@ -6,7 +6,7 @@ window.TRACKING = {
   "project": "Copilote multi-agent — pilotage des lots projets",
   "branch": "csee-pilotage-lots",
   "repo": "https://github.com/marcelyeo0/multi_agent",
-  "updated_at": "2026-12-11T09:48:03+01:00",
+  "updated_at": "2026-12-11T09:53:06+01:00",
   "deadlines": [
     {
       "label": "Michelin — digitalisation",
@@ -255,7 +255,7 @@ window.TRACKING = {
         }
       ],
       "note": "KPI identiques à kpis.json sur les 2 profils, depuis la vérité terrain ET de bout en bout depuis les Excel (comparaison récursive de toutes les valeurs). CSEE : avancement pondéré 59,7 %, SPI 0,95, lot ESI à risque (SPI 0,70), 2 tâches en retard, écart de charge +142 h. pytest test_kpi.py : 5/5 ; suite : 16/16.",
-      "commit": null,
+      "commit": "dde6068",
       "finished_at": "2026-12-11T09:48:02+01:00"
     },
     {
@@ -264,51 +264,52 @@ window.TRACKING = {
       "when": "sam. soir / dim. matin",
       "start": "2026-12-12T18:00:00+01:00",
       "end": "2026-12-13T11:00:00+01:00",
-      "status": "todo",
+      "status": "done",
       "actions": [
         {
           "label": "graph.py : planner → workers ∥ → consolidation → KPI → reporter → juge",
-          "done": false
+          "done": true
         },
         {
           "label": "events.py : événements horodatés + durée",
-          "done": false
+          "done": true
         },
         {
           "label": "Copie auto vers viz/latest_events.js",
-          "done": false
+          "done": true
         },
         {
           "label": "Résumé CLI",
-          "done": false
+          "done": true
         }
       ],
       "indicators": [
         {
           "label": "Durée run mock",
           "target": 30,
-          "measured": null,
+          "measured": 0.88,
           "unit": "s",
-          "status": "pending",
+          "status": "met",
           "lower_is_better": true
         },
         {
           "label": "Agents avec ≥ 1 événement",
           "target": 100,
-          "measured": null,
+          "measured": 100,
           "unit": "%",
-          "status": "pending"
+          "status": "met"
         },
         {
           "label": "Résumé CLI affiché",
           "target": 1,
-          "measured": null,
+          "measured": 1,
           "unit": "bool",
-          "status": "pending"
+          "status": "met"
         }
       ],
-      "note": "",
-      "commit": null
+      "note": "Run complet mock en 0,88 s (latence LLM simulée 0,25 s/appel). 9/9 agents émettent des événements (81 événements, 8 types). Les 5 workers démarrent dans la même milliseconde (Send LangGraph) : les 5 mappers se chevauchent. Run d'exemple commité dans runs/example/. Reporter et juge livrés avec le graphe (validés en P6). pytest : 30/30.",
+      "commit": null,
+      "finished_at": "2026-12-11T09:53:06+01:00"
     },
     {
       "id": "P6",
@@ -437,7 +438,7 @@ window.TRACKING = {
   "key_metrics": {
     "mapping_pct": 100,
     "kpi_exact_pct": 100,
-    "run_duration_s": null,
+    "run_duration_s": 0.88,
     "judge_catches": null,
     "tests_passed": 16,
     "tests_total": 16
