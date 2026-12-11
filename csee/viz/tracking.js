@@ -6,7 +6,7 @@ window.TRACKING = {
   "project": "Copilote multi-agent — pilotage des lots projets",
   "branch": "csee-pilotage-lots",
   "repo": "https://github.com/marcelyeo0/multi_agent",
-  "updated_at": "2026-12-11T11:19:17+01:00",
+  "updated_at": "2026-12-11T11:21:25+01:00",
   "deadlines": [
     {
       "label": "Michelin — digitalisation",
@@ -393,7 +393,7 @@ window.TRACKING = {
         }
       ],
       "note": "Contrôle par Edge headless (--enable-logging), méthode validée sur une page témoin qui remonte bien ses 2 erreurs. 0 erreur sur pipeline.html (début, saut à 20 s avec panneau juge, mode démo sans latest_events.js), tracking.html et runs/example/synthese.html. Vue direction capturée à 1366×768 : tient sur un écran sans défilement. Animations sur requestAnimationFrame et prefers-reduced-motion respecté.",
-      "commit": null,
+      "commit": "359fb47",
       "finished_at": "2026-12-11T11:19:17+01:00"
     },
     {
@@ -402,15 +402,15 @@ window.TRACKING = {
       "when": "dim. soir",
       "start": "2026-12-13T18:00:00+01:00",
       "end": "2026-12-13T22:00:00+01:00",
-      "status": "todo",
+      "status": "in_progress",
       "actions": [
         {
           "label": "README : pitch, mermaid, chiffres mesurés, PowerShell",
-          "done": false
+          "done": true
         },
         {
           "label": "docs/demo_script.md (2 min)",
-          "done": false
+          "done": true
         },
         {
           "label": "Démo jouée 3 fois",
@@ -434,8 +434,9 @@ window.TRACKING = {
           "lower_is_better": true
         }
       ],
-      "note": "",
-      "commit": null
+      "note": "README (pitch, mermaid, chiffres mesurés, PowerShell) et docs/demo_script.md écrits. Répétition automatique : .\\demo.ps1 -NoOpen 3 fois de suite, 3/3 sans erreur (8 à 11 s, imports compris). La démo orale reste à jouer et à chronométrer par toi : les indicateurs P8 restent « non mesurés » jusque-là.",
+      "commit": null,
+      "started_at": "2026-12-11T11:21:25+01:00"
     }
   ],
   "key_metrics": {
