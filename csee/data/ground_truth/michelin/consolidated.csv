@@ -1,0 +1,46 @@
+id_tache,id_lot,lot,tache,responsable,date_debut_prevue,date_fin_prevue,date_fin_reelle,avancement_pct,charge_prevue_h,charge_consommee_h,statut,commentaire
+DEM-001,DEM,Démarrage production,Formation opérateurs,Y. Klein,2026-11-19,2026-12-08,,80.0,48.0,35.0,bloque,Bloqué : autorisation d'accès voie / ligne
+DEM-002,DEM,Démarrage production,Montée en cadence,Y. Klein,2026-11-25,2026-12-22,,50.0,136.0,82.0,en_cours,
+DEM-003,DEM,Démarrage production,Série pilote,Y. Klein,2026-12-05,2026-12-27,,25.0,56.0,13.0,en_cours,
+DEM-004,DEM,Démarrage production,Réglage TRS,Z. Leroy,2026-12-14,2027-01-01,,0.0,64.0,0.0,a_faire,
+DEM-005,DEM,Démarrage production,Gestion des rebuts,Z. Leroy,2026-12-26,2027-01-12,,0.0,104.0,0.0,a_faire,Ressource partagée avec un autre lot
+DEM-006,DEM,Démarrage production,Passage en 3x8,Z. Leroy,2027-01-03,2027-01-28,,0.0,80.0,0.0,a_faire,
+DEM-007,DEM,Démarrage production,Suivi TRS,A. Masson,2027-01-15,2027-02-13,,0.0,136.0,0.0,a_faire,
+DEM-008,DEM,Démarrage production,Retour d'expérience,A. Masson,2027-01-25,2027-02-26,,0.0,80.0,0.0,a_faire,
+DEM-009,DEM,Démarrage production,Libération production,A. Masson,2027-02-03,2027-02-24,,0.0,112.0,0.0,a_faire,Ressource partagée avec un autre lot
+DOC-001,DOC,Documentation atelier,Instructions de travail,B. Noël,2026-09-03,2026-09-28,2026-10-01,100.0,24.0,28.0,termine,
+DOC-002,DOC,Documentation atelier,Standards au poste,B. Noël,2026-09-20,2026-10-06,2026-10-10,100.0,32.0,37.0,termine,Réserve mineure à lever
+DOC-003,DOC,Documentation atelier,Fiches maintenance,B. Noël,2026-10-05,2026-10-29,2026-10-28,100.0,64.0,58.0,termine,Attente matériel fournisseur
+DOC-004,DOC,Documentation atelier,Gamme de fabrication,C. Olivier,2026-10-16,2026-11-08,2026-11-09,100.0,24.0,26.0,termine,
+DOC-005,DOC,Documentation atelier,Plan de contrôle,C. Olivier,2026-10-31,2026-11-16,2026-11-19,100.0,32.0,37.0,termine,Coordination avec l'exploitant
+DOC-006,DOC,Documentation atelier,Fiches sécurité,C. Olivier,2026-11-15,2026-12-12,,95.0,120.0,144.0,en_cours,Ressource partagée avec un autre lot
+DOC-007,DOC,Documentation atelier,Manuel machine,D. Picard,2026-12-05,2026-12-19,,35.0,160.0,63.0,en_cours,
+DOC-008,DOC,Documentation atelier,Dossier 5S,D. Picard,2026-12-17,2027-01-01,,0.0,88.0,0.0,a_faire,
+DOC-009,DOC,Documentation atelier,Dossier de qualification,D. Picard,2027-01-04,2027-01-26,,0.0,56.0,0.0,a_faire,Ressource partagée avec un autre lot
+ESS-001,ESS,Essais machine,Essais à vide presse,S. David,2026-09-17,2026-10-18,2026-10-16,100.0,80.0,98.0,termine,Attente matériel fournisseur
+ESS-002,ESS,Essais machine,Réglage cycle de cuisson,S. David,2026-09-27,2026-10-18,2026-10-15,100.0,48.0,53.0,termine,
+ESS-003,ESS,Essais machine,Tests automate,S. David,2026-10-07,2026-10-19,2026-10-26,100.0,120.0,142.0,termine,Validation client en attente
+ESS-004,ESS,Essais machine,Essais sécurité machine,T. Even,2026-10-16,2026-11-20,2026-11-22,100.0,160.0,187.0,termine,
+ESS-005,ESS,Essais machine,Essais IHM,T. Even,2026-10-27,2026-11-25,2026-11-25,100.0,128.0,145.0,termine,
+ESS-006,ESS,Essais machine,Calibration capteurs,T. Even,2026-11-10,2026-12-04,2026-12-09,100.0,120.0,136.0,termine,
+ESS-007,ESS,Essais machine,Essais en charge,U. Fabre,2026-11-20,2026-12-11,2026-12-11,100.0,96.0,104.0,termine,Validation client en attente
+ESS-008,ESS,Essais machine,Essais d'endurance,U. Fabre,2026-11-28,2026-12-21,,55.0,56.0,27.0,en_cours,
+ESS-009,ESS,Essais machine,PV essais machine,U. Fabre,2026-12-12,2026-12-24,,0.0,120.0,0.0,a_faire,Attente matériel fournisseur
+MON-001,MON,Montage ligne,Implantation îlot,P. Arnaud,2026-09-05,2026-10-07,2026-10-04,100.0,96.0,110.0,termine,Validation client en attente
+MON-002,MON,Montage ligne,Pose convoyeur,P. Arnaud,2026-09-13,2026-10-02,,90.0,160.0,146.0,en_cours,Attente matériel fournisseur
+MON-003,MON,Montage ligne,Montage robot de manutention,P. Arnaud,2026-09-22,2026-10-06,2026-10-05,100.0,120.0,147.0,termine,Réserve mineure à lever
+MON-004,MON,Montage ligne,Raccordement pneumatique,Q. Barbier,2026-10-05,2026-11-04,,75.0,160.0,123.0,en_cours,Ressource partagée avec un autre lot
+MON-005,MON,Montage ligne,Raccordement électrique,Q. Barbier,2026-10-13,2026-11-03,2026-11-05,100.0,16.0,20.0,termine,
+MON-006,MON,Montage ligne,Installation capteurs,Q. Barbier,2026-10-21,2026-11-16,2026-11-19,100.0,48.0,55.0,termine,RAS
+MON-007,MON,Montage ligne,Carters de sécurité,R. Colin,2026-11-02,2026-11-30,2026-12-03,100.0,72.0,82.0,termine,Attente matériel fournisseur
+MON-008,MON,Montage ligne,Mise à niveau dalle,R. Colin,2026-11-13,2026-12-05,2026-12-08,100.0,40.0,40.0,termine,Validation client en attente
+MON-009,MON,Montage ligne,Réception mécanique,R. Colin,2026-11-21,2026-12-10,2026-12-10,100.0,80.0,72.0,termine,RAS
+QUA-001,QUA,Qualification process,Capabilité machine Cmk,V. Gauthier,2026-10-22,2026-11-25,,45.0,72.0,37.0,en_cours,
+QUA-002,QUA,Qualification process,Plan de surveillance,V. Gauthier,2026-11-02,2026-12-02,2026-12-10,100.0,88.0,84.0,termine,Attente matériel fournisseur
+QUA-003,QUA,Qualification process,AMDEC process,V. Gauthier,2026-11-10,2026-12-09,2026-12-11,100.0,112.0,129.0,termine,Coordination avec l'exploitant
+QUA-004,QUA,Qualification process,Essais pièces type,W. Henry,2026-11-17,2026-12-18,,40.0,40.0,20.0,en_cours,Ressource partagée avec un autre lot
+QUA-005,QUA,Qualification process,Validation gamme,W. Henry,2026-11-26,2026-12-25,,30.0,48.0,16.0,en_cours,Validation client en attente
+QUA-006,QUA,Qualification process,Contrôle dimensionnel,W. Henry,2026-12-08,2027-01-10,,5.0,80.0,5.0,en_cours,Attente matériel fournisseur
+QUA-007,QUA,Qualification process,Validation laboratoire,X. Jacob,2026-12-19,2027-01-10,,0.0,96.0,0.0,a_faire,Attente matériel fournisseur
+QUA-008,QUA,Qualification process,Audit poste,X. Jacob,2026-12-27,2027-01-22,,0.0,88.0,0.0,a_faire,
+QUA-009,QUA,Qualification process,Qualification finale,X. Jacob,2027-01-05,2027-01-26,,0.0,136.0,0.0,a_faire,

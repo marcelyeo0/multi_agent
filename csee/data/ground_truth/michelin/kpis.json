@@ -1,0 +1,133 @@
+{
+  "date_statut": "2026-12-11",
+  "seuil_spi_risque": 0.9,
+  "global": {
+    "nb_taches": 45,
+    "avancement_pondere_pct": 57.8,
+    "spi": 0.93,
+    "ev_h": 2252.0,
+    "pv_h": 2414.7,
+    "charge_prevue_h": 3896,
+    "charge_consommee_h": 2501,
+    "ecart_charge_h": 249.0,
+    "nb_taches_en_retard": 4
+  },
+  "lots": {
+    "MON": {
+      "nb_taches": 9,
+      "avancement_pondere_pct": 92.9,
+      "spi": 0.93,
+      "ev_h": 736.0,
+      "pv_h": 792.0,
+      "charge_prevue_h": 792,
+      "charge_consommee_h": 795,
+      "ecart_charge_h": 59.0,
+      "nb_taches_en_retard": 2,
+      "lot": "Montage ligne",
+      "a_risque": false
+    },
+    "ESS": {
+      "nb_taches": 9,
+      "avancement_pondere_pct": 84.4,
+      "spi": 1.0,
+      "ev_h": 782.8,
+      "pv_h": 783.7,
+      "charge_prevue_h": 928,
+      "charge_consommee_h": 892,
+      "ecart_charge_h": 109.2,
+      "nb_taches_en_retard": 0,
+      "lot": "Essais machine",
+      "a_risque": false
+    },
+    "QUA": {
+      "nb_taches": 9,
+      "avancement_pondere_pct": 35.1,
+      "spi": 0.8,
+      "ev_h": 266.8,
+      "pv_h": 335.1,
+      "charge_prevue_h": 760,
+      "charge_consommee_h": 291,
+      "ecart_charge_h": 24.2,
+      "nb_taches_en_retard": 1,
+      "lot": "Qualification process",
+      "a_risque": true
+    },
+    "DEM": {
+      "nb_taches": 9,
+      "avancement_pondere_pct": 14.8,
+      "spi": 0.84,
+      "ev_h": 120.4,
+      "pv_h": 143.9,
+      "charge_prevue_h": 816,
+      "charge_consommee_h": 130,
+      "ecart_charge_h": 9.6,
+      "nb_taches_en_retard": 1,
+      "lot": "Démarrage production",
+      "a_risque": true
+    },
+    "DOC": {
+      "nb_taches": 9,
+      "avancement_pondere_pct": 57.7,
+      "spi": 0.96,
+      "ev_h": 346.0,
+      "pv_h": 360.1,
+      "charge_prevue_h": 600,
+      "charge_consommee_h": 393,
+      "ecart_charge_h": 47.0,
+      "nb_taches_en_retard": 0,
+      "lot": "Documentation atelier",
+      "a_risque": false
+    }
+  },
+  "lots_a_risque": [
+    "QUA",
+    "DEM"
+  ],
+  "taches_en_retard": [
+    {
+      "id_tache": "DEM-001",
+      "id_lot": "DEM",
+      "tache": "Formation opérateurs",
+      "responsable": "Y. Klein",
+      "date_fin_prevue": "2026-12-08",
+      "retard_j": 3,
+      "avancement_pct": 80.0
+    },
+    {
+      "id_tache": "MON-002",
+      "id_lot": "MON",
+      "tache": "Pose convoyeur",
+      "responsable": "P. Arnaud",
+      "date_fin_prevue": "2026-10-02",
+      "retard_j": 70,
+      "avancement_pct": 90.0
+    },
+    {
+      "id_tache": "MON-004",
+      "id_lot": "MON",
+      "tache": "Raccordement pneumatique",
+      "responsable": "Q. Barbier",
+      "date_fin_prevue": "2026-11-04",
+      "retard_j": 37,
+      "avancement_pct": 75.0
+    },
+    {
+      "id_tache": "QUA-001",
+      "id_lot": "QUA",
+      "tache": "Capabilité machine Cmk",
+      "responsable": "V. Gauthier",
+      "date_fin_prevue": "2026-11-25",
+      "retard_j": 16,
+      "avancement_pct": 45.0
+    }
+  ],
+  "profil": "michelin",
+  "projet": "Nouvelle ligne atelier fictive A7",
+  "anomalies": [
+    {
+      "id_tache": "QUA-010",
+      "fichier": "Qualification_process_suivi.xlsx",
+      "raison": "avancement_pct hors [0, 100] et charge consommée > 3x prévue"
+    }
+  ]
+}

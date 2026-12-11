@@ -1,0 +1,90 @@
+{
+  "Suivi_Installation_v3.xlsx": {
+    "id_lot": "INS",
+    "lot": "Installation",
+    "colonnes": {
+      "Réf.": "id_tache",
+      "Tâche": "tache",
+      "Pilote": "responsable",
+      "Début prévu": "date_debut_prevue",
+      "Fin prévue": "date_fin_prevue",
+      "Fin réelle": "date_fin_reelle",
+      "% réalisé": "avancement_pct",
+      "Heures prévues": "charge_prevue_h",
+      "Heures passées": "charge_consommee_h",
+      "État": "statut",
+      "Remarques": "commentaire"
+    }
+  },
+  "Planning_Essais_Usine.xlsx": {
+    "id_lot": "EUS",
+    "lot": "Essais usine",
+    "colonnes": {
+      "ID": "id_tache",
+      "Task": "tache",
+      "Owner": "responsable",
+      "Planned start": "date_debut_prevue",
+      "Planned end": "date_fin_prevue",
+      "Actual end": "date_fin_reelle",
+      "Progress": "avancement_pct",
+      "Planned effort (h)": "charge_prevue_h",
+      "Actual effort (h)": "charge_consommee_h",
+      "Status": "statut",
+      "Comment": "commentaire",
+      "Priority": null
+    }
+  },
+  "Essais_site_suivi.xlsx": {
+    "id_lot": "ESI",
+    "lot": "Essais site",
+    "colonnes": {
+      "N°": "id_tache",
+      "Intitulé": "tache",
+      "Responsable": "responsable",
+      "Planning Début": "date_debut_prevue",
+      "Planning Fin": "date_fin_prevue",
+      "Planning Fin réelle": "date_fin_reelle",
+      "Avancement": "avancement_pct",
+      "Charge (h) Prévue": "charge_prevue_h",
+      "Charge (h) Consommée": "charge_consommee_h",
+      "Statut": "statut",
+      "Commentaire": "commentaire"
+    }
+  },
+  "MES_tableau_de_bord.xlsx": {
+    "id_lot": "MES",
+    "lot": "Mise en service",
+    "colonnes": {
+      "N°": "id_tache",
+      "Libellé": "tache",
+      "Resp.": "responsable",
+      "Site": null,
+      "Déb. prév.": "date_debut_prevue",
+      "Fin prév.": "date_fin_prevue",
+      "Fin réal.": "date_fin_reelle",
+      "Avct": "avancement_pct",
+      "Ch. prév.": "charge_prevue_h",
+      "Ch. cons.": "charge_consommee_h",
+      "Statut": "statut",
+      "Obs.": "commentaire"
+    }
+  },
+  "Livrables_Documentation.xlsx": {
+    "id_lot": "DOC",
+    "lot": "Documentation",
+    "colonnes": {
+      "Code doc": "id_tache",
+      "Livrable": "tache",
+      "Rédacteur": "responsable",
+      "Date début": "date_debut_prevue",
+      "Date cible": "date_fin_prevue",
+      "Date livraison": "date_fin_reelle",
+      "Avancement (%)": "avancement_pct",
+      "Budget (h)": "charge_prevue_h",
+      "Réalisé (h)": "charge_consommee_h",
+      "Version": null,
+      "État doc": "statut",
+      "Commentaires": "commentaire"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+id_tache,id_lot,lot,tache,responsable,date_debut_prevue,date_fin_prevue,date_fin_reelle,avancement_pct,charge_prevue_h,charge_consommee_h,statut,commentaire
+DOC-001,DOC,Documentation,Dossier de conception,M. Blanc,2026-09-05,2026-10-06,2026-10-11,100.0,144.0,144.0,termine,Coordination avec l'exploitant
+DOC-002,DOC,Documentation,Plans de câblage,M. Blanc,2026-09-20,2026-10-13,2026-10-16,100.0,80.0,83.0,termine,
+DOC-003,DOC,Documentation,Manuel d'exploitation,M. Blanc,2026-10-04,2026-10-17,2026-10-14,100.0,152.0,166.0,termine,Validation client en attente
+DOC-004,DOC,Documentation,Manuel de maintenance,N. Guérin,2026-10-17,2026-11-18,2026-11-19,100.0,64.0,70.0,termine,Ressource partagée avec un autre lot
+DOC-005,DOC,Documentation,Dossier de sécurité,N. Guérin,2026-11-01,2026-11-21,2026-11-22,100.0,104.0,104.0,termine,
+DOC-006,DOC,Documentation,Plan de tests,N. Guérin,2026-11-18,2026-12-14,,85.0,136.0,114.0,en_cours,
+DOC-007,DOC,Documentation,Dossier des ouvrages exécutés,O. Perrin,2026-12-02,2026-12-14,,55.0,112.0,76.0,en_cours,
+DOC-008,DOC,Documentation,Notes de calcul,O. Perrin,2026-12-19,2027-01-09,,0.0,160.0,0.0,a_faire,Attente matériel fournisseur
+DOC-009,DOC,Documentation,Dossier de recette,O. Perrin,2027-01-04,2027-02-03,,0.0,56.0,0.0,a_faire,
+ESI-001,ESI,Essais site,Essais de continuité câblage,G. Roux,2026-10-21,2026-11-13,,55.0,152.0,87.0,en_cours,
+ESI-002,ESI,Essais site,Contrôle isolement,G. Roux,2026-11-01,2026-11-15,2026-11-16,100.0,24.0,26.0,termine,
+ESI-003,ESI,Essais site,Essais signaux,G. Roux,2026-11-07,2026-12-03,2026-12-03,100.0,32.0,40.0,termine,
+ESI-004,ESI,Essais site,Essais itinéraires,H. Fontaine,2026-11-19,2026-12-07,2026-12-04,100.0,40.0,39.0,termine,Attente matériel fournisseur
+ESI-005,ESI,Essais site,Essais circuits de voie,H. Fontaine,2026-11-29,2026-12-14,,50.0,104.0,47.0,en_cours,RAS
+ESI-006,ESI,Essais site,Essais interface poste,H. Fontaine,2026-12-10,2026-12-22,,5.0,48.0,3.0,en_cours,
+ESI-007,ESI,Essais site,Essais nuit voie fermée,I. Chevalier,2026-12-15,2026-12-31,,0.0,160.0,0.0,a_faire,
+ESI-008,ESI,Essais site,Levée des réserves,I. Chevalier,2026-12-27,2027-01-24,,0.0,104.0,0.0,a_faire,Validation client en attente
+ESI-009,ESI,Essais site,PV essais site,I. Chevalier,2027-01-07,2027-02-09,,0.0,136.0,0.0,a_faire,RAS
+EUS-001,EUS,Essais usine,Préparation banc d'essai,D. Moreau,2026-09-19,2026-10-21,2026-10-22,100.0,40.0,39.0,termine,Ressource partagée avec un autre lot
+EUS-002,EUS,Essais usine,Essais unitaires calculateur,D. Moreau,2026-09-29,2026-10-17,2026-10-18,100.0,160.0,177.0,termine,Coordination avec l'exploitant
+EUS-003,EUS,Essais usine,Essais d'interface E/S,D. Moreau,2026-10-09,2026-10-26,2026-10-29,100.0,88.0,108.0,termine,
+EUS-004,EUS,Essais usine,Tests logiciel enclenchement,E. Girard,2026-10-16,2026-11-12,2026-11-19,100.0,24.0,24.0,termine,Coordination avec l'exploitant
+EUS-005,EUS,Essais usine,Essais CEM,E. Girard,2026-10-29,2026-11-20,2026-11-18,100.0,32.0,40.0,termine,
+EUS-006,EUS,Essais usine,Essais climatiques,E. Girard,2026-11-11,2026-12-09,2026-12-08,100.0,136.0,155.0,termine,
+EUS-007,EUS,Essais usine,Revue résultats essais,F. Bonnet,2026-11-21,2026-12-13,,95.0,136.0,121.0,en_cours,Coordination avec l'exploitant
+EUS-008,EUS,Essais usine,Essais de non-régression,F. Bonnet,2026-11-30,2026-12-21,,45.0,48.0,25.0,en_cours,Coordination avec l'exploitant
+EUS-009,EUS,Essais usine,PV de recette usine,F. Bonnet,2026-12-09,2026-12-22,,15.0,56.0,8.0,en_cours,
+INS-001,INS,Installation,Pose des chemins de câbles,A. Martin,2026-09-04,2026-09-19,2026-09-24,100.0,16.0,15.0,termine,Validation client en attente
+INS-002,INS,Installation,Tirage câbles signalisation,A. Martin,2026-09-12,2026-09-28,2026-09-29,100.0,104.0,108.0,termine,Coordination avec l'exploitant
+INS-003,INS,Installation,Montage armoires PRS,A. Martin,2026-09-24,2026-10-16,2026-10-14,100.0,56.0,65.0,termine,
+INS-004,INS,Installation,Raccordement postes,B. Durand,2026-10-01,2026-10-28,2026-10-26,100.0,112.0,130.0,termine,Attente matériel fournisseur
+INS-005,INS,Installation,Pose balises,B. Durand,2026-10-13,2026-11-16,2026-11-22,100.0,72.0,68.0,termine,RAS
+INS-006,INS,Installation,Installation signaux lumineux,B. Durand,2026-10-21,2026-11-20,,90.0,16.0,18.0,en_cours,Ressource partagée avec un autre lot
+INS-007,INS,Installation,Pose compteurs d'essieux,C. Lefèvre,2026-11-01,2026-11-26,2026-12-01,100.0,160.0,159.0,termine,RAS
+INS-008,INS,Installation,Mise à la terre,C. Lefèvre,2026-11-10,2026-12-05,2026-12-11,100.0,16.0,17.0,termine,Réserve mineure à lever
+INS-009,INS,Installation,Réception travaux installation,C. Lefèvre,2026-11-24,2026-12-17,,70.0,32.0,21.0,en_cours,RAS
+MES-001,MES,Mise en service,Plan de mise en service,J. Lambert,2026-11-17,2026-11-29,2026-11-27,100.0,112.0,127.0,termine,Validation client en attente
+MES-002,MES,Mise en service,Formation exploitants,J. Lambert,2026-11-28,2026-12-25,,40.0,32.0,11.0,bloque,Bloqué : autorisation d'accès voie / ligne
+MES-003,MES,Mise en service,Marche à blanc,J. Lambert,2026-12-05,2027-01-02,,20.0,80.0,15.0,en_cours,Validation client en attente
+MES-004,MES,Mise en service,Essais dynamiques train,K. Faure,2026-12-15,2027-01-08,,0.0,16.0,0.0,a_faire,
+MES-005,MES,Mise en service,Basculement nuit,K. Faure,2026-12-25,2027-01-25,,0.0,136.0,0.0,a_faire,
+MES-006,MES,Mise en service,Suivi post-MES,K. Faure,2027-01-03,2027-01-16,,0.0,128.0,0.0,a_faire,
+MES-007,MES,Mise en service,Mise à jour configuration,L. Mercier,2027-01-12,2027-01-30,,0.0,24.0,0.0,a_faire,
+MES-008,MES,Mise en service,Retour d'expérience,L. Mercier,2027-01-24,2027-02-25,,0.0,128.0,0.0,a_faire,
+MES-009,MES,Mise en service,Autorisation de mise en service,L. Mercier,2027-01-31,2027-03-07,,0.0,96.0,0.0,a_faire,

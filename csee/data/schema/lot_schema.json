@@ -26,8 +26,8 @@
     },
     "id_lot": {
       "type": "string",
-      "enum": ["INS", "EUS", "ESI", "MES", "DOC"],
-      "description": "Code du lot : Installation, Essais usine, Essais site, Mise en service, Documentation."
+      "pattern": "^[A-Z]{3}$",
+      "description": "Code du lot sur 3 lettres. Profil csee : INS, EUS, ESI, MES, DOC ; profil michelin : MON, ESS, QUA, DEM, DOC."
     },
     "lot": {
       "type": "string",
@@ -55,7 +55,10 @@
       "description": "Date de fin prévue, ISO 8601. Doit être ≥ date_debut_prevue."
     },
     "date_fin_reelle": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "format": "date",
       "description": "Date de fin réelle, ISO 8601 ; null si la tâche n'est pas terminée."
     },
@@ -77,11 +80,19 @@
     },
     "statut": {
       "type": "string",
-      "enum": ["a_faire", "en_cours", "termine", "bloque"],
+      "enum": [
+        "a_faire",
+        "en_cours",
+        "termine",
+        "bloque"
+      ],
       "description": "Statut normalisé de la tâche."
     },
     "commentaire": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "description": "Commentaire libre du responsable de lot."
     }
   },

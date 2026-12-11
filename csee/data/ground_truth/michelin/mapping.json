@@ -1,0 +1,90 @@
+{
+  "Suivi_Montage_ligne.xlsx": {
+    "id_lot": "MON",
+    "lot": "Montage ligne",
+    "colonnes": {
+      "Réf.": "id_tache",
+      "Opération": "tache",
+      "Technicien": "responsable",
+      "Début prévu": "date_debut_prevue",
+      "Fin prévue": "date_fin_prevue",
+      "Fin réelle": "date_fin_reelle",
+      "% réalisé": "avancement_pct",
+      "Heures prévues": "charge_prevue_h",
+      "Heures passées": "charge_consommee_h",
+      "État": "statut",
+      "Remarques": "commentaire"
+    }
+  },
+  "Planning_Essais_Machine.xlsx": {
+    "id_lot": "ESS",
+    "lot": "Essais machine",
+    "colonnes": {
+      "ID": "id_tache",
+      "Task": "tache",
+      "Owner": "responsable",
+      "Planned start": "date_debut_prevue",
+      "Planned end": "date_fin_prevue",
+      "Actual end": "date_fin_reelle",
+      "Progress": "avancement_pct",
+      "Planned effort (h)": "charge_prevue_h",
+      "Actual effort (h)": "charge_consommee_h",
+      "Status": "statut",
+      "Comment": "commentaire",
+      "Priority": null
+    }
+  },
+  "Qualification_process_suivi.xlsx": {
+    "id_lot": "QUA",
+    "lot": "Qualification process",
+    "colonnes": {
+      "N°": "id_tache",
+      "Opération": "tache",
+      "Responsable": "responsable",
+      "Planning Début": "date_debut_prevue",
+      "Planning Fin": "date_fin_prevue",
+      "Planning Fin réelle": "date_fin_reelle",
+      "Avancement": "avancement_pct",
+      "Charge (h) Prévue": "charge_prevue_h",
+      "Charge (h) Consommée": "charge_consommee_h",
+      "Statut": "statut",
+      "Commentaire": "commentaire"
+    }
+  },
+  "Demarrage_production_tableau.xlsx": {
+    "id_lot": "DEM",
+    "lot": "Démarrage production",
+    "colonnes": {
+      "N°": "id_tache",
+      "Opération": "tache",
+      "Resp.": "responsable",
+      "Atelier": null,
+      "Déb. prév.": "date_debut_prevue",
+      "Fin prév.": "date_fin_prevue",
+      "Fin réal.": "date_fin_reelle",
+      "Avct": "avancement_pct",
+      "Ch. prév.": "charge_prevue_h",
+      "Ch. cons.": "charge_consommee_h",
+      "Statut": "statut",
+      "Obs.": "commentaire"
+    }
+  },
+  "Livrables_Documentation_atelier.xlsx": {
+    "id_lot": "DOC",
+    "lot": "Documentation atelier",
+    "colonnes": {
+      "Code doc": "id_tache",
+      "Livrable": "tache",
+      "Rédacteur": "responsable",
+      "Date début": "date_debut_prevue",
+      "Date cible": "date_fin_prevue",
+      "Date livraison": "date_fin_reelle",
+      "Avancement (%)": "avancement_pct",
+      "Budget (h)": "charge_prevue_h",
+      "Réalisé (h)": "charge_consommee_h",
+      "Version": null,
+      "État doc": "statut",
+      "Commentaires": "commentaire"
+    }
+  }
+}
