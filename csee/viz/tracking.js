@@ -6,7 +6,7 @@ window.TRACKING = {
   "project": "Copilote multi-agent — pilotage des lots projets",
   "branch": "csee-pilotage-lots",
   "repo": "https://github.com/marcelyeo0/multi_agent",
-  "updated_at": "2026-12-11T09:43:50+01:00",
+  "updated_at": "2026-12-11T09:47:03+01:00",
   "deadlines": [
     {
       "label": "Michelin — digitalisation",
@@ -170,47 +170,48 @@ window.TRACKING = {
       "when": "sam.",
       "start": "2026-12-12T09:00:00+01:00",
       "end": "2026-12-12T13:00:00+01:00",
-      "status": "todo",
+      "status": "done",
       "actions": [
         {
           "label": "ingestion.py : détection onglet + ligne d'en-tête",
-          "done": false
+          "done": true
         },
         {
           "label": "mapper.py : mapping JSON + confiance (< 0,7 → à valider)",
-          "done": false
+          "done": true
         },
         {
           "label": "validator.py : normalisation dates / pourcentages",
-          "done": false
+          "done": true
         }
       ],
       "indicators": [
         {
           "label": "Colonnes correctement mappées",
           "target": 95,
-          "measured": null,
+          "measured": 100,
           "unit": "%",
-          "status": "pending"
+          "status": "met"
         },
         {
           "label": "Crashs sur 5 fichiers",
           "target": 0,
-          "measured": null,
+          "measured": 0,
           "unit": "crash",
-          "status": "pending",
+          "status": "met",
           "lower_is_better": true
         },
         {
           "label": "Ligne aberrante détectée",
           "target": 1,
-          "measured": null,
+          "measured": 1,
           "unit": "bool",
-          "status": "pending"
+          "status": "met"
         }
       ],
-      "note": "",
-      "commit": null
+      "note": "Mapping 58/58 colonnes (100 %) sur chaque profil, en mode mock (appariement lexical pondéré + contrôle de type). Mode live (LLM ISIMA) non mesuré à ce stade. 4 colonnes abrégées signalées « à valider » (N°, Avct, Obs.). Ligne aberrante ESI-010 écartée (180 %, 950 h > 3 x 40 h). Consolidation = vérité terrain, 0 cellule différente. pytest : 11/11.",
+      "commit": null,
+      "finished_at": "2026-12-11T09:47:03+01:00"
     },
     {
       "id": "P4",
@@ -433,7 +434,7 @@ window.TRACKING = {
     }
   ],
   "key_metrics": {
-    "mapping_pct": null,
+    "mapping_pct": 100,
     "kpi_exact_pct": null,
     "run_duration_s": null,
     "judge_catches": null,
